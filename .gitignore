@@ -1,0 +1,16 @@
+# dependencies and logs
+node_modules/
+*.log
+
+# system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors and temporary files
+.vscode/
+.idea/
+__pycache__/
+*.tmp
+*.bak
+*.blend1
