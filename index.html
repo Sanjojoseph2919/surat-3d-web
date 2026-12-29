@@ -69,7 +69,7 @@ body.cine .glass,body.cine #mini,body.cine #drivePad,body.cine #walkPad,body.inm
 #jobHud .btn{padding:3px 8px;font-size:11px}
 #hwChip{left:10px;top:calc(50% - 60px);font-size:12px;font-weight:800;padding:7px 10px;border-color:#ff7a18}@media (max-height:480px){#hwChip{top:8px;left:50%;transform:translateX(-50%)}}body.riding #volBtn,body.riding #radioBtn,body.riding #hwChip,body.inmenu #radioBtn,body.inmenu #hwChip,body.cine #volBtn,body.cine #hwChip{display:none!important}#act{left:50%;transform:translateX(-50%);bottom:calc(var(--bar) + 192px);font-size:13px;max-width:calc(100vw - 20px);white-space:normal;text-align:center;border-color:#fbbf24;background:rgba(120,72,6,.82)}
 #panel{left:50%;top:50%;transform:translate(-50%,-50%);z-index:13;width:min(370px,calc(100vw - 20px));max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:9px;padding:13px;background:rgba(11,18,32,.95)}
-#panel.hide,#rideHud.hide,#travel.hide{display:none}
+#rideOff.hide,#panel.hide,#rideHud.hide,#travel.hide{display:none}
 .phead{display:flex;justify-content:space-between;align-items:start;gap:8px}
 #panelRows{display:flex;flex-direction:column;gap:5px;overflow:auto;min-height:60px}
 .prow{display:flex;justify-content:space-between;gap:10px;text-align:left;font-size:13px;padding:9px 11px;flex:none}
@@ -148,7 +148,7 @@ select.btn{appearance:auto;touch-action:manipulation}select.btn option{color:#11
 <div class="glass hide" id="hwChip"></div>
 <div class="glass hide" id="panel" role="dialog" aria-label="Travel and jobs"><div class="phead"><div><div id="panelTitle" class="font-extrabold text-[15px]"></div><div id="panelSub" class="text-[11px] opacity-75"></div></div><button class="btn" id="panelClose" aria-label="Close">✕</button></div><div id="panelRows"></div><div id="panelInfo" class="text-[12px]"></div><div id="panelActs" class="row"></div></div>
 <div class="hide" id="porthole"></div>
-<div class="glass hide" id="rideHud"><div id="rideTitle" class="font-extrabold text-[15px]"></div><div id="rideSub" class="text-[12px] opacity-80"></div><div class="rail"><div id="rideBar"></div></div><div class="row"><button class="btn" id="rideView" style="flex:1">👁 View</button><button class="btn on" id="rideSkip" style="flex:1">Skip ⏭</button></div></div>
+<div class="glass hide" id="rideHud"><div id="rideTitle" class="font-extrabold text-[15px]"></div><div id="rideSub" class="text-[12px] opacity-80"></div><div class="rail"><div id="rideBar"></div></div><div class="row"><button class="btn" id="rideView" style="flex:1">👁 View</button><button class="btn hide" id="rideOff" style="flex:1">🔔 Next stop</button><button class="btn on" id="rideSkip" style="flex:1">Skip ⏭</button></div></div>
 <div class="hide" id="travel"><div id="travelTitle"></div><div id="travelSub"></div><div class="track"><div class="rail"><div id="travelBar"></div></div><div id="travelIcon"></div><div id="travelStops"></div></div><div id="travelInfo"></div><div id="travelActs" class="hide"><button class="btn on" id="travelBack"></button></div></div>
 <div id="fade"></div>
 <div id="menu"><div class="glass card">
@@ -182,7 +182,7 @@ select.btn{appearance:auto;touch-action:manipulation}select.btn option{color:#11
 <div id="worldMap" role="dialog" aria-label="Map of Heera">
   <canvas id="wmCanvas"></canvas>
   <div id="wmTop"><div class="glass font-extrabold text-[14px]">🗺 Heera</div><button class="btn glass" id="wmClose">✕ Close</button></div>
-  <div id="wmFilter"><button class="btn on" data-cat="all">All</button><button class="btn" data-cat="metro">🚇 Metro</button><button class="btn" data-cat="go">🚉 Transport</button><button class="btn" data-cat="air">✈️ Flights</button><button class="btn" data-cat="food">🍽 Food</button><button class="btn" data-cat="health">🏥 Health</button><button class="btn" data-cat="fuel">⛽ Fuel</button><button class="btn" data-cat="shop">🛍 Shops</button><button class="btn" data-cat="stay">🏨 Hotels</button><button class="btn" data-cat="home">🏠 Home</button></div>
+  <div id="wmFilter"><button class="btn on" data-cat="all">All</button><button class="btn" data-cat="metro">🚇 Metro</button><button class="btn" data-cat="bus">🚌 City bus</button><button class="btn" data-cat="go">🚉 Transport</button><button class="btn" data-cat="air">✈️ Flights</button><button class="btn" data-cat="food">🍽 Food</button><button class="btn" data-cat="health">🏥 Health</button><button class="btn" data-cat="fuel">⛽ Fuel</button><button class="btn" data-cat="shop">🛍 Shops</button><button class="btn" data-cat="stay">🏨 Hotels</button><button class="btn" data-cat="home">🏠 Home</button></div>
   <div class="glass" id="wmTools"><button class="btn" id="wmIn" aria-label="Zoom in">+</button><button class="btn" id="wmOut" aria-label="Zoom out">−</button><button class="btn" id="wmMe" aria-label="Go to my position">◎</button><button class="btn" id="wmAll" aria-label="Show the whole city">⤢</button></div>
   <div class="glass hide" id="wmCard"><div id="wmName" class="font-extrabold text-[15px]"></div><div id="wmDist" class="text-[12px]" style="color:#fbbf24"></div><div id="wmAbout" class="text-[12px] opacity-80 mt-1 mb-2"></div><div class="row"><button class="btn" id="wmWay" style="flex:1"></button><button class="btn on" id="wmGo" style="flex:1">⚡ Teleport</button></div></div>
 </div>
@@ -912,8 +912,6 @@ CABLE.masts = [140, 240]; CABLE.name = 'cable'; DECKS.push(CABLE, DADBR);;if(BOO
 /* NH 53 flyover over Dumroo Rd running on into the Moongdal bridge, then the bridges of the north bend */
 const NH = makeDeck([[-1240, 1772], [-1240, 1088]], 9, 118, 9), SHANBR = makeDeck([[-415, 970], [-745, 970]], 8, 85, 7), GULBR = makeDeck([[-440, 150], [-770, 150]], 8, 85, 7), CAUSEWAY = makeDeck([[-500, -394], [-790, -405]], 2.4, 42, 5.5), AMRBR = makeDeck([[170, -640], [170, -930]], 8, 74, 6.5);;if(BOOT.due())await BOOT.nap();
 DECKS.push(NH, SHANBR, GULBR, CAUSEWAY, AMRBR);
-/* the long Dumroo flyover: up beside SR Heera Mall, over three junctions, down before NH 53 and Mor Mahal. Through traffic on top, service lanes below */
-const SKY = makeDeck([[-752, DZ], [-1208, DZ]], 8.5, 95, 6.6), skyZone = x => x < -736 && x > -1236; SKY.name = 'sky'; DECKS.push(SKY);;if(BOOT.due())await BOOT.nap();
 road([[-1240, 1770], [-1240, 1800], [-790, 1800]], 12, 'Telgas Colony Rd');;if(BOOT.due())await BOOT.nap(); road([[-1222, 1612], [-1222, 1764], [-1236, 1798]], 7, 'NH slip link east');;if(BOOT.due())await BOOT.nap(); road([[-1258, 1612], [-1258, 1764], [-1244, 1798]], 7, 'NH slip link west');;if(BOOT.due())await BOOT.nap();
 road([[-1240, 1090], [-1240, 1060], [-1155, 1060]], 16, 'Hajiri Rd');;if(BOOT.due())await BOOT.nap(); road([[-945, 1612], [-945, 1800]], 10, 'Golgappa Rd');;if(BOOT.due())await BOOT.nap(); road([[-1995, DZ], [-2400, DZ]], 24, 'Dumroo Beach Rd');;if(BOOT.due())await BOOT.nap(); road([[-2400, 1476], [-2400, 2380]], 14, 'Beach Promenade');;if(BOOT.due())await BOOT.nap();
 road([[-790, 1056], [-790, 900], [-800, 700], [-790, 150], [-800, -405], [-790, -560], [-700, -800], [-560, -940], [-400, -970], [0, -968], [170, -968]], 13, 'Rangila - Amrood Rd');;if(BOOT.due())await BOOT.nap();
@@ -1743,11 +1741,11 @@ ground.material = holeCut(newMat(0x9b9a7c, { polygonOffset: true, polygonOffsetF
   for (const o of [5.6, 9.4, 13.2]) for (const s of [-1, 1]) if (o < 13) dashes([[-650, DZ], [-1995, DZ]], s * (o + 1.8), 0xffffff, 0.24);;if(BOOT.due())await BOOT.nap();
   const kerbs = [], palms = [], bushes = [], posts = [], heads = [];
   for (let x = -652; x > -1996; x -= 4) {
-    if (medianGap(x)) continue; if (skyZone(x)) { if (Math.round(x) % 3 === 0) { rnd(); rnd(); rnd(); } continue; };if(BOOT.due())await BOOT.nap();
+    if (medianGap(x)) continue;;if(BOOT.due())await BOOT.nap();
     kerbs.push([x, 0, DZ]);;if(BOOT.due())await BOOT.nap();
     if (Math.round(x) % 3 === 0) bushes.push([x + 1, 0.75, DZ + rnd() * 0.6 - 0.3, rnd() * 6, 0.7 + rnd() * 0.5]);;if(BOOT.due())await BOOT.nap();
   };if(BOOT.due())await BOOT.nap();
-  { let from = null; for (let x = -652; x > -2004; x -= 4) { const gap = medianGap(x) || skyZone(x); if (!gap && from === null) from = x + 2;;if(BOOT.due())await BOOT.nap(); if (gap && from !== null) { solid((from + x + 2) / 2, DZ, from - x - 2, 3.2);;if(BOOT.due())await BOOT.nap(); from = null; };if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap();
+  { let from = null; for (let x = -652; x > -2004; x -= 4) { const gap = medianGap(x); if (!gap && from === null) from = x + 2;;if(BOOT.due())await BOOT.nap(); if (gap && from !== null) { solid((from + x + 2) / 2, DZ, from - x - 2, 3.2);;if(BOOT.due())await BOOT.nap(); from = null; };if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap();
   scatter(bakeGeo([[B(4, 0.45, 0.35, 0, 0.3, -1.6), 0xf1c40f], [B(4, 0.45, 0.35, 0, 0.3, 1.6), 0xf1c40f], [B(1.9, 0.47, 0.37, 1, 0.3, -1.6), 0x222222], [B(1.9, 0.47, 0.37, 1, 0.3, 1.6), 0x222222], [B(4, 0.4, 2.9, 0, 0.25, 0), 0x5b7a35]]), vertexMat(), kerbs);;if(BOOT.due())await BOOT.nap();
   /* date palm: ringed trunk and drooping fronds */
   const trunk = [], fronds = [];
@@ -1759,10 +1757,10 @@ ground.material = holeCut(newMat(0x9b9a7c, { polygonOffset: true, polygonOffsetF
       fronds.push([g, f % 2 ? 0x3f8a33 : 0x57a03d]);;if(BOOT.due())await BOOT.nap();
     };if(BOOT.due())await BOOT.nap();
   };if(BOOT.due())await BOOT.nap();
-  for (let x = -664; x > -1990; x -= 13) if (!medianGap(x)) { const q = [x, 0.2, DZ, rnd() * 6, 0.85 + rnd() * 0.35], g = ((-683.5 - x) % 104 + 104) % 104; if (Math.min(g, 104 - g) > 8 && !skyZone(x)) palms.push(q); };if(BOOT.due())await BOOT.nap();   // clear view of the median billboards
+  for (let x = -664; x > -1990; x -= 13) if (!medianGap(x)) { const q = [x, 0.2, DZ, rnd() * 6, 0.85 + rnd() * 0.35], g = ((-683.5 - x) % 104 + 104) % 104; if (Math.min(g, 104 - g) > 8) palms.push(q); };if(BOOT.due())await BOOT.nap();   // clear view of the median billboards
   for (let i = 0; i < 26; i++) palms.push([AX + (i % 2 ? 1 : -1) * (13 + rnd() * 3), 0, 1690 + Math.floor(i / 2) * 6.2, rnd() * 6, 0.8 + rnd() * 0.3]);;if(BOOT.due())await BOOT.nap();
   scatter(bakeGeo(trunk), vertexMat({ roughness: 0.95 }), palms);;if(BOOT.due())await BOOT.nap(); scatter(bakeGeo(fronds), vertexMat({ side: THREE.DoubleSide, roughness: 0.8 }), palms);;if(BOOT.due())await BOOT.nap();
-  for (let x = -680; x > -1990; x -= 32) if (!skyZone(x)) if (!medianGap(x)) { posts.push([x, 0, DZ]); for (const s of [-1, 1]) { heads.push([x, 9.9, DZ + s * 2.6]); lampPos.push([x, DZ + s * 4, 2.6]); } };if(BOOT.due())await BOOT.nap();
+  for (let x = -680; x > -1990; x -= 32) if (!medianGap(x)) { posts.push([x, 0, DZ]); for (const s of [-1, 1]) { heads.push([x, 9.9, DZ + s * 2.6]); lampPos.push([x, DZ + s * 4, 2.6]); } };if(BOOT.due())await BOOT.nap();
   for (const z of [1797, 1815, 1833]) for (let x = -1585; x <= -1415; x += 34) { posts.push([x, 0, z]); for (const s of [-1, 1]) heads.push([x, 9.9, z + s * 2.6]); lampPos.push([x, z, 2.6]); };if(BOOT.due())await BOOT.nap();
   for (const [x, z] of HWA.filter((p, i) => i % 3 === 1)) for (const s of [-1, 1]) if (!nearRoad(x + s * 14, z, 0.3)) lamp(x + s * 14, z);;if(BOOT.due())await BOOT.nap();
   scatter(bakeGeo([[new THREE.CylinderGeometry(0.1, 0.17, 10, 6).translate(0, 5, 0), 0xe2e8f0], [B(0.1, 0.1, 5.4, 0, 10, 0), 0xe2e8f0], [new THREE.BoxGeometry(0.08, 1.6, 0.08).rotateX(0.9).translate(0, 9.5, 0.62), 0xcbd5e1], [new THREE.BoxGeometry(0.08, 1.6, 0.08).rotateX(-0.9).translate(0, 9.5, -0.62), 0xcbd5e1]]), vertexMat({ metalness: 0.5 }), posts);;if(BOOT.due())await BOOT.nap();
@@ -2597,17 +2595,9 @@ const curtainLights = (w, h, x, y, z, ry) => { const t = dotsTex.clone(); t.need
   for (const [x, z, ry] of [[-1212, 1579, PI / 2], [-1268, 1621, -PI / 2], [-1212, 1621, PI], [-1268, 1579, 0]]) { cyl(0.08, 0.08, 3.4, 0xd7dbe0, x, 1.7, z, null, 8);;if(BOOT.due())await BOOT.nap(); const o = still(new THREE.CylinderGeometry(0.95, 0.95, 0.08, 8).rotateY(PI / 8).rotateX(PI / 2), mat(0xc81e1e), x, 3.8, z, ry);;if(BOOT.due())await BOOT.nap(); const s = sign('STOP', null, '#c81e1e', '#ffffff', 1.35, 0.6);;if(BOOT.due())await BOOT.nap(); s.position.set(x + Math.sin(ry) * 0.07, 3.8, z + Math.cos(ry) * 0.07);;if(BOOT.due())await BOOT.nap(); s.rotation.y = ry; scene.add(s);;if(BOOT.due())await BOOT.nap(); nightGlow.push([s.material, 0.9]);;if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap();
   for (const [x, z] of [[-1216, 1627], [-1264, 1573]]) { cyl(0.25, 0.42, 21, 0x8b949e, x, 10.5, z);;if(BOOT.due())await BOOT.nap(); for (let k = 0; k < 6; k++) { const a = k * PI / 3; box(0.8, 0.5, 0.8, lampMat, x + Math.cos(a) * 1.4, 21, z + Math.sin(a) * 1.4, null, false);;if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap(); lampPos.push([x, z, 1.6]);;if(BOOT.due())await BOOT.nap(); solid(x, z, 1, 1);;if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap();
   /* fairy lights round the median palm trunks */
-  const wrap = []; for (let x = -664; x > -1990; x -= 13) if (!skyZone(x) && x < -640 && x > -1420 && Math.abs(x + 1240) > 16 && Math.abs(x + 1050) > 16 && Math.abs(x + 985) > 16 && Math.abs(x + 945) > 14 && Math.abs(((-683.5 - x) % 104 + 156) % 104 - 52) > 8) wrap.push([x, 0.3, DZ, 0, 1]);;if(BOOT.due())await BOOT.nap(); scatter(new THREE.CylinderGeometry(0.46, 0.52, 3.6, 10).translate(0, 1.8, 0), fairyMat, wrap);;if(BOOT.due())await BOOT.nap();
+  const wrap = []; for (let x = -664; x > -1990; x -= 13) if (x < -640 && x > -1420 && Math.abs(x + 1240) > 16 && Math.abs(x + 1050) > 16 && Math.abs(x + 985) > 16 && Math.abs(x + 945) > 14 && Math.abs(((-683.5 - x) % 104 + 156) % 104 - 52) > 8) wrap.push([x, 0.3, DZ, 0, 1]);;if(BOOT.due())await BOOT.nap(); scatter(new THREE.CylinderGeometry(0.46, 0.52, 3.6, 10).translate(0, 1.8, 0), fairyMat, wrap);;if(BOOT.due())await BOOT.nap();
   postedSign('NH 53 ↑  HAJIRI', 'મગદાળ બ્રિજ · Moongdal Bridge', -1226, 5.6, 1790, 0, 9, 2.4, '#15803d', '#ffffff');;if(BOOT.due())await BOOT.nap(); postedSign('MOONGDAL BRIDGE ↑', 'Dumroo Rd · Airport', -1256, 5.6, 1072, PI, 9, 2.4, '#15803d', '#ffffff');;if(BOOT.due())await BOOT.nap();
 };if(BOOT.due())await BOOT.nap();
-{ /* --- the long Dumroo flyover: piers in the median, side walls on the ramps, girders, lights, name boards --- */
-  const at = u => -752 - u, bar = [], led = [];
-  for (let u = 58, k = 0; u < SKY.L - 50; u += 24, k++) { let x = at(u); for (const g of [-790, -945, -985, -1050]) if (Math.abs(x - g) < 13) x = g + (x < g ? -13 : 13); const y = SKY.h(-752 - x); if (y < 3.6) continue;
-    box(2.2, y - 1.6, 2.6, 0xc9c3b4, x, (y - 1.6) / 2, DZ); box(2.6, 1.3, 11.4, 0xd8d2c4, x, y - 1.25, DZ); solid(x, DZ, 2.6, 3); for (const s of [-1, 1]) box(0.08, 2.6, 2.2, [0xe08a2c, 0x2f7d8f, 0xb8432f, 0x2f7d4f][k % 4], x + s * 1.13, 2.4, DZ, null, false); }
-  for (let u = 6; u < SKY.L - 4; u += 4) { const y = SKY.h(u), x = at(u); if (y < 6) for (const s of [-1, 1]) { solid(x, DZ + s * 6.8, 4.2, 0.9); if (y > 0.3) box(4.1, y, 0.5, 0xbdb7a8, x, y / 2 - 0.3, DZ + s * 6.7); } else bar.push([x, y, DZ, 0, 1]); if (u % 8 === 6) for (const s of [-1, 1]) led.push([x, y + 0.95, DZ + s * 7.12, 0, 1]); }
-  scatter(bakeGeo([-4.6, -1.6, 1.6, 4.6].map((z, i) => [B(4.02, 1, 1, 0, -1.15, z), [0x2f7d8f, 0xd9b22f, 0xd9b22f, 0x2f7d8f][i]])), vertexMat({ roughness: 0.8 }), bar); scatter(B(3, 0.14, 0.1, 0, 0, 0), glowMat(0xffa52e, 1.5, 0xe0a94f), led);
-  gantry(-738, DZ, PI / 2, 'DUMROO FLYOVER ↑', 'ડમરુ ફ્લાયઓવર · Mor Mahal · Airport', 41); banner('DUMROO FLYOVER ↑', 'SR Heera Mall · Athanu Gate', -1211, 6.6, DZ, -PI / 2, 12, 2.6, '#15803d', '#ffffff'); banner('MOR MAHAL ↑', 'મોર મહેલ · Airport · Dumroo Beach', -1210.4, 6.6, DZ, PI / 2, 12, 2.6, '#15803d', '#ffffff'); banner('SR HEERA MALL ↑', 'SR હીરા મોલ · Athanu Gate', -738.5, 7.2, DZ, -PI / 2, 41 * 0.62, 3, '#15803d', '#ffffff'); for (const z of [-5.6, 5.6]) cyl(0.14, 0.16, 6.6, 0x64748b, -1210.8, 3.3, DZ + z);
-}
 { /* --- City Minus multiplex with the pink fountain --- */
   const X = -1150, Z = 1674, s = new THREE.Shape();;if(BOOT.due())await BOOT.nap(); s.moveTo(-27, 0);;if(BOOT.due())await BOOT.nap(); s.lineTo(-27, 9);;if(BOOT.due())await BOOT.nap(); s.bezierCurveTo(-12, 10.5, 2, 19.5, 18, 19.5);;if(BOOT.due())await BOOT.nap(); s.lineTo(24, 18.5);;if(BOOT.due())await BOOT.nap(); s.lineTo(27, 15);;if(BOOT.due())await BOOT.nap(); s.lineTo(27, 0);;if(BOOT.due())await BOOT.nap(); const top = new THREE.Shape();;if(BOOT.due())await BOOT.nap(); top.moveTo(-27.6, 9);;if(BOOT.due())await BOOT.nap(); top.bezierCurveTo(-12, 10.5, 2, 19.5, 18, 19.5);;if(BOOT.due())await BOOT.nap(); top.lineTo(24, 18.5);;if(BOOT.due())await BOOT.nap(); top.lineTo(27.6, 15);;if(BOOT.due())await BOOT.nap(); top.lineTo(27.6, 16);;if(BOOT.due())await BOOT.nap(); top.lineTo(24.4, 19.6);;if(BOOT.due())await BOOT.nap(); top.lineTo(18, 20.6);;if(BOOT.due())await BOOT.nap(); top.bezierCurveTo(2, 20.6, -12, 11.6, -27.6, 10.1);;if(BOOT.due())await BOOT.nap();
   const ex = (sh, d, z) => new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false, curveSegments: 18 }).translate(0, 0, z), parts = [[ex(s, 26, -10), 0xe9e2d3], [ex(top, 27.4, -10.8), 0xb5182a]];;if(BOOT.due())await BOOT.nap();
@@ -3022,7 +3012,7 @@ const KIOSKS = [];
   for (const s of [-1, 1]) { const x = AX + s * 6.2, z = T0 + 71.6; const d = new THREE.Mesh(bakeGeo([[B(2.8, 1.12, 0.9, 0, 0.56, 0), 0x1d4ed8], [B(3, 0.08, 1.1, 0, 1.16, 0), 0xe5e7eb], [B(2.8, 0.12, 0.92, 0, 0.9, 0), 0xf4c542], [B(0.5, 0.34, 0.05, -0.95, 1.42, 0.1), 0x15181d], [B(0.3, 0.2, 0.25, 0.95, 1.3, 0), 0x2b3340]]), vertexMat({ roughness: 0.45 }));;if(BOOT.due())await BOOT.nap(); d.position.set(x, 0.08, z);;if(BOOT.due())await BOOT.nap(); d.castShadow = true; d.userData.dynamic = true; scene.add(d);;if(BOOT.due())await BOOT.nap(); solid(x, z, 2.8, 0.9);;if(BOOT.due())await BOOT.nap(); postedSign('BOARDING GATE ' + (s < 0 ? 1 : 2), 'Show your boarding pass', x, 3.15, z + 1.75, PI, 3, 0.8, '#facc15', '#111111');;if(BOOT.due())await BOOT.nap(); STAFF.push([AIR_STAFF, x + 0.15, 0.1, z + 0.95, PI]);;if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap();
 };if(BOOT.due())await BOOT.nap();
 /* --- taller city: apartment blocks and shop-offices wherever there is room --- */
-const TOWERS = [], FARSETS = [];
+const TOWERS = [], FARSETS = [], TREE_AT = [];
 {
   const zones = [[-1395, -1080, 1470, 1548, 14], [-1200, -950, 1700, 1785, 14], [-1230, -960, 1812, 1900, 16], [-930, -650, 1625, 1830, 26], [-860, -580, 1860, 1990, 18], [-540, -290, 1640, 1830, 26], [-420, -190, 1860, 2100, 26], [-440, -215, -330, 340, 26], [178, 262, -420, 440, 20], [-200, 40, 190, 470, 16], [-200, -30, -235, -50, 14], [-980, -810, -500, 880, 26], [140, 330, 640, 1130, 14]], bad = [[-196, -22, 60, 146], [52, 142, -1000, 470], [-34, 34, -260, 162], [-220, -35, -30, 36], [-1700, -1392, 1622, 2420]];
   for (const [x0, x1, z0, z1, n] of zones) for (let t = 0, k = 0; t < n * 45 && k < n; t++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0), w = 13 + rnd() * 6, d = 13 + rnd() * 6; if (nearRoad(x, z, Math.hypot(w, d) / 2 + 1) || inRiver(x, z, 26) || bad.some(r => x + w / 2 > r[0] && x - w / 2 < r[1] && z + d / 2 > r[2] && z - d / 2 < r[3])) continue; if (DECKS.some(e => { const c = e.coord(x, z); return c && c.o < e.half + 14; })) continue; { const c = METRO.coord(x, z); if (c && c.o < 18) continue; } { const c = flyCoord(x, z); if (Math.abs(c.o) < 30 && c.s > -10 && c.s < FL + 10) continue; } if (footprints.some(f => Math.abs(f.cx - x) < (f.w + w) / 2 + 2.5 && Math.abs(f.cz - z) < (f.d + d) / 2 + 2.5) || colliders.some(c => x + w / 2 + 1 > c.x0 && x - w / 2 - 1 < c.x1 && z + d / 2 + 1 > c.z0 && z - d / 2 - 1 < c.z1)) continue; k++; const h = 21 + Math.floor(rnd() * 8) * 3; TOWERS.push({ x, z, w, d, h, v: TOWERS.length % 3 }); footprints.push({ name: '1', cx: x, cz: z, w, d, metro: true }); solid(x, z, w, d); };if(BOOT.due())await BOOT.nap();
@@ -3032,6 +3022,7 @@ const TOWERS = [], FARSETS = [];
   /* roadside trees */
   const g = bakeGeo([[new THREE.CylinderGeometry(0.14, 0.22, 2.8, 6).translate(0, 1.4, 0), 0x6b4f35], [new THREE.IcosahedronGeometry(1.7, 1).scale(1.1, 0.8, 1.1).translate(0, 3.7, 0), 0x3f7a33], [new THREE.IcosahedronGeometry(1.2, 1).translate(0.8, 4.3, 0.5), 0x5a9a42]]), t = [[], []];;if(BOOT.due())await BOOT.nap();
   for (const r of roads) { if (r.half > 20) continue; for (let i = 1; i < r.pts.length; i++) { const [a, b] = [r.pts[i - 1], r.pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]);;if(BOOT.due())await BOOT.nap(); for (let u = 9; u < l; u += 21) for (const s of [-1, 1]) { if (rnd() < 0.35) continue; const x = a[0] + (b[0] - a[0]) * u / l - (b[1] - a[1]) / l * s * (r.half + 2.4), z = a[1] + (b[1] - a[1]) * u / l + (b[0] - a[0]) / l * s * (r.half + 2.4); if (nearRoad(x, z, 1.6) || inRiver(x, z, 4) || colliders.some(c => x + 1 > c.x0 && x - 1 < c.x1 && z + 1 > c.z0 && z - 1 < c.z1) || footprints.some(f => Math.abs(f.cx - x) < f.w / 2 + 1.5 && Math.abs(f.cz - z) < f.d / 2 + 1.5) || DECKS.some(e => { const c = e.coord(x, z); return c && c.o < e.half + 3; }) || Math.hypot(x, z) < 60 || inMall(x, z) || (z > 1600 && z < 1645 && x > -734 && x < -646) || Math.abs(flyCoord(x, z).o) < 14 || (Math.abs(x - 101) < 30) || METRO.coord(x, z)?.o < 9 || (x < -1392 && x > -1610 && z > 1610) || pumpFront(x, z) || [[161, 136], [156, -959], [-777, 141]].some(p => Math.hypot(p[0] - x, p[1] - z) < 3)) continue; addPost(x, z, 0.28); t[x < -600 ? 0 : 1].push([x, 0, z, rnd() * 6, 0.8 + rnd() * 0.5]); };if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap(); };if(BOOT.due())await BOOT.nap();
+  for (const l of t) TREE_AT.push(...l);
   for (const l of t) if (l.length) { const im = scatter(g, vertexMat({ roughness: 0.95, flatShading: true }), l); if (im && im.isInstancedMesh) FARSETS.push([im, 360]); else console.log('scatter?'); };if(BOOT.due())await BOOT.nap();
 };if(BOOT.due())await BOOT.nap(25,'Bullet train line');
 /* ---------- dense neighbourhoods (instanced) ---------- */
@@ -3663,7 +3654,7 @@ function updateMovers(dt) {
   for (const m of movers) {
     moverBody(m); let by = null; const yard = m.x > -192 && m.x < 8 && m.z > 66 && m.z < 142;
     const p = sample(m.route, m.s), dir = p.rev ? -1 : 1, hx = p.hx * dir, hz = p.hz * dir;
-    let target = Math.min(m.speed, p.cap);
+    let target = Math.min(m.speed, p.cap); m.behind = 0;
     if (p.rev) target = Math.min(target, 4);
     if (m.stop) {
       m.waited += dt; target = 0; m.v = 0;
@@ -3673,7 +3664,7 @@ function updateMovers(dt) {
         if (o === m || Math.abs(o.x - m.x) > 30 || Math.abs(o.z - m.z) > 30 || Math.abs(o.y - m.y) > 3 || (o.mesh && !o.mesh.visible)) continue; const own = o === mine || o.rad !== undefined; if (m.ghost > 0 && !own) continue;
         const dx = o.x - m.x, dz = o.z - m.z, ahead = dx * p.hx + dz * p.hz, lat = Math.abs(dx * p.hz - dz * p.hx);
         const room = (m.len + (o.len || 4.8)) / 2 + (m.len > 6 ? 2.6 : 1.5);
-        if (ahead > 0 && lat < (o.foot ? 1.7 : own ? m.hw + o.hw + 0.45 : 2.4) && ahead < room + m.v * (own ? 0.95 : 0.6)) { const t = ahead < room ? 0 : own ? Math.max(0, o.v || 0) * 0.9 : (o.v || 0) * 0.9; if (t < target) { target = t; if (own) by = o; } }
+        if (ahead > 0 && lat < (o.foot ? 1.7 : own ? m.hw + o.hw + 0.45 : 2.4) && ahead < room + m.v * (own ? 0.95 : 0.6)) { const t = ahead < room ? 0 : own ? Math.max(0, o.v || 0) * 0.9 : (o.v || 0) * 0.9; if (t < target) { target = t; m.behind = o.stop && o.stop.cb ? 1 : 0; if (own) by = o; } }
       }
     }
     m.ghost -= dt;
@@ -3684,7 +3675,7 @@ function updateMovers(dt) {
     if (m.hold > 0) { m.hold -= dt; target = 0; }
     m.v += Math.max(-22 * dt, Math.min(5 * dt, target - m.v));
     /* crossing traffic can block each other: after a few seconds, creep through */
-    m.stuck = !m.stop && !by && m.hold <= 0 && m.v < 0.3 ? m.stuck + dt : 0;
+    m.stuck = !m.stop && !m.behind && !by && m.hold <= 0 && m.v < 0.3 ? m.stuck + dt : 0;
     if (m.stuck > (m.x < 8 && m.x > -70 && m.z > 66 && m.z < 80 ? 40 : 4)) { /* buses queue patiently on the depot road */ m.ghost = 2.5; m.stuck = 0; }
     let next = m.s + m.v * dt;
     if (!m.stop) for (const st of m.route.stops) {
@@ -3755,7 +3746,7 @@ ROUTES.kadhi = makeRoute(twoWay([[-128, 1030], [100, 1030], [340, 1030]], 3));;i
 {
   const rev = a => a.slice().reverse(), hw = HWA.slice(0, -2), dumroo = [[-660, DZ], [-1200, DZ], [-1960, DZ]];;if(BOOT.due())await BOOT.nap();
   ROUTES.highway = makeRoute([...lane(hw, 6.5), ...lane(dumroo, 9.2), ...lane(rev(dumroo), 9.2), ...lane(rev(hw), 6.5)]);;if(BOOT.due())await BOOT.nap();
-  { const up = [[-660, 5.4], [-728, 5.4], [-756, 3.4], [-1204, 3.4], [-1232, 5.4], [-1960, 5.4]]; ROUTES.fast = makeRoute([...up.map(([x, o]) => [x, DZ + o]), ...rev(up).map(([x, o]) => [x, DZ - o])], (x, z) => x < -752 && x > -1208 ? SKY.y(x, z) || 0 : 0); }   // through traffic takes the flyover;if(BOOT.due())await BOOT.nap();
+  ROUTES.fast = makeRoute([...lane(dumroo, 5.4), ...lane(rev(dumroo), 5.4)]);if(BOOT.due())await BOOT.nap();
   /* Dumroo Rd -> gate -> ring road -> terminal kerb -> out again */
   ROUTES.airport = makeRoute([[-1240, 1613], [-1495.6, 1613], [-1495.6, 1777.5], [-1397.5, 1777.5], [-1397.5, 1919.5], [-1602.5, 1919.5], [-1602.5, 1772.5], [-1504.4, 1772.5], [-1504.4, 1614.6], [-1700, 1614.6], [-1700, 1587], [-1240, 1587]]);;if(BOOT.due())await BOOT.nap();
 };if(BOOT.due())await BOOT.nap();
@@ -3801,7 +3792,7 @@ fleet(ROUTES.upper, ['car', 'suv', 'bike', 'tempo']);;if(BOOT.due())await BOOT.n
 fleet(ROUTES.service, ['auto', 'bike', 'tempo', 'car', 'auto', 'bike']);;if(BOOT.due())await BOOT.nap();
 fleet(ROUTES.interchange, ['auto', 'bike', 'suv', 'tempo', 'car', 'bike', 'auto', 'car', 'tempo', 'suv']);;if(BOOT.due())await BOOT.nap();
 fleet(ROUTES.highway, ['suv', 'car', 'bike', 'auto', 'car', 'tempo', 'bike', 'suv', 'car', 'auto', 'car', 'bike'], 1.5);;if(BOOT.due())await BOOT.nap();
-fleet(ROUTES.fast, ['car', 'suv', 'car', 'bike', 'suv', 'auto', 'car', 'tempo', 'car', 'bike', 'suv', 'car', 'bike', 'suv', 'car', 'car'], 1.6);;if(BOOT.due())await BOOT.nap();
+fleet(ROUTES.fast, ['car', 'suv', 'car', 'bike', 'suv', 'car', 'car', 'suv'], 1.9);;if(BOOT.due())await BOOT.nap();
 fleet(ROUTES.airport, ['car', 'suv', 'auto', 'car', 'car'], 1.1);;if(BOOT.due())await BOOT.nap();
 fleet(ROUTES.kadhi, ['tempo', 'auto', 'car', 'bike', 'auto', 'suv']);;if(BOOT.due())await BOOT.nap();
 fleet(ROUTES.unapani, ['suv', 'tempo']);;if(BOOT.due())await BOOT.nap();
@@ -3899,11 +3890,69 @@ const brtBuses = [0, 1, 2, 3].map(j => addMover(makeBus('brts', 'DHAKKA LINK BRT
   ROUTES.beach = makeRoute([...lane(d1, 9.2), ...lane(d2, 5), ...lane(d3, 3.2), ...lane(rv(d3), 3.2), ...lane(rv(d2), 5), ...lane(rv(d1), 9.2)]);;if(BOOT.due())await BOOT.nap();
   fleet(ROUTES.tapiN, ['car', 'bike', 'auto', 'suv', 'bike', 'tempo', 'car', 'auto'], 1.2);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.tapiS, ['bike', 'auto', 'car', 'suv', 'bike', 'car', 'auto'], 1.2);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.vivek, ['car', 'bike', 'auto', 'car']);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.causeway, ['bike', 'auto', 'car']);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.river, ['auto', 'bike', 'car']);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.rangila, ['car', 'auto', 'bike', 'tempo']);;if(BOOT.due())await BOOT.nap();
   fleet(ROUTES.nhNorth, ['suv', 'car', 'tempo', 'bike', 'car', 'auto', 'suv'], 1.5);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.nhSouth, ['car', 'tempo', 'suv', 'bike', 'car', 'car'], 1.5);;if(BOOT.due())await BOOT.nap(); fleet(ROUTES.beach, ['car', 'bike', 'auto', 'suv', 'car', 'bike'], 1.3);;if(BOOT.due())await BOOT.nap();
-  addMover(makeBus('brts', 'DHAKKA LINK', '12 ડમરુ'), ROUTES.beach, 200, 12, 10.6);;if(BOOT.due())await BOOT.nap(); addMover(makeBus('cityblue', 'DHAKKA LINK · સીટી બસ', '204 અમરૂદ'), ROUTES.tapiN, 700, 12, 10.6);;if(BOOT.due())await BOOT.nap();
+  ;if(BOOT.due())await BOOT.nap(); ;if(BOOT.due())await BOOT.nap();
 };if(BOOT.due())await BOOT.nap(44,'Traffic routes');
 { /* parked outside the new places */
   let n = 0; for (const [x0, z, k, a] of [[-1174, 1650, 3, 0], [-1136, 1650, 5, 0], [-1002, 1628, 3, 0]]) for (let i = 0; i < k; i++) { const c = n % 3 === 1 ? makeSUV() : makeCar(CARS[n % CARS.length]); n++; c.position.set(x0 + i * 3.1, 0.08, z); c.rotation.y = a; c.userData.dynamic = false; solid(x0 + i * 3.1, z, 1.9, 4.4); };if(BOOT.due())await BOOT.nap();
 };if(BOOT.due())await BOOT.nap();
+/* ================= city buses: sixteen lines that reach every part of the map, with shelters where you can get on and off ================= */
+const BPLACE = [ // name, x, z, how near a line must pass, how far its shelter may slide along the road
+  ['Heera Station', 0, 0, 100, 100], ['Kesar Circle', -150, 610, 70, 70], ['Maja Gate', -300, 1598, 45, 60], ['Athanu Gate', -600, 1600, 45, 60], ['SR Heera Mall', -690, 1600, 45, 40], ['Golgappa Rd', -930, 1600, 45, 50], ['City Minus', -1130, 1600, 45, 60], ['Mor Mahal', -1345, 1600, 45, 60], ['Heera Airport', -1397, 1890, 30, 70],
+  ['Airport Gate', -1600, 1600, 45, 60], ['Dumroo Beach', -2400, 1660, 45, 60], ['Beach Promenade', -2400, 2290, 45, 60], ['Aaltu Rd', -330, 1730, 40, 60], ['Besan', -470, 1840, 40, 60], ['VVIP Road', -560, 1930, 40, 70], ['Sapna City', -700, 2350, 40, 60], ['Canal Rd', -690, 2060, 40, 50], ['Gajak Path', -790, 1930, 40, 60],
+  ['Lambi Gali', -270, 150, 40, 60], ['Gulmohar Bridge', -390, 150, 40, 45], ['Rangila', -793, 60, 40, 70], ['Rangila Rd', -797, 600, 40, 80], ['Causeway West', -800, -330, 40, 60], ['Rangila North', -750, -680, 50, 90], ['Amrood', -430, -968, 50, 80], ['Udaan', -60, -968, 50, 90], ['Asmani North', 170, -540, 40, 80], ['Asmani Rd', 170, -80, 45, 60], ['Asmani South', 170, 370, 40, 70],
+  ['Sumo Dairy Rd', 0, -110, 40, 60], ['Tapli Riverfront', -200, -640, 45, 90], ['Dadaji Bridge', -430, 1560, 40, 40], ['Adrak', -790, 1050, 45, 70], ['Dal Village', -950, 1060, 45, 60], ['Cable Bridge', -985, 1560, 40, 40], ['Shanti Bridge', -380, 970, 45, 60], ['Kadhiwada', 370, 1024, 40, 60],
+  ['Telgas Colony', -1080, 1800, 40, 80], ['Hajiri', -1130, 1060, 45, 60], ['Jalebi Marg', -150, 900, 45, 90], ['Udhaar Darwaja', 60, 1330, 45, 60], ['Udhaar East', 200, 1330, 45, 50], ['Kot Deewar', -150, 1420, 45, 60]
+].map(([name, x, z, near, slide], i) => ({ i, name, x, z, near, slide, stops: [], lines: [] }));
+const BLINES = [], BSHELTER = [];
+{
+  const rv = a => a.slice().reverse(), hi = (x, z, py) => { let h = 0; const f = flyY(x, z); if (Math.abs(f - py) < 2.5) h = f; for (const d of DECKS) { const y = d.y(x, z) || 0; if (Math.abs(y - py) < 2.5 && y > h) h = y; } return h; };
+  const S = n => BPLACE.find(p => p.name === n), HW = HWA.slice(1, -2), DW = [[-660, DZ], [-1200, DZ]], RS = [[-150, 652], [-150, 712], [-150, 1100], [-150, 1472]], C = (a, b) => arc(0, 0, 17.8, a, b);
+  const old = [[0, -34], [0, -260], [10, -292], [58, -332], [70, -434], [30, -560], [-100, -640], [-300, -640], [-430, -560], [-470, -470], [-470, -394], [-640, -400], [-788, -405], [-800, -390], [-800, -300], [-797, -10], [-791, 150], [-768, 150], [-600, 150], [-445, 150], [-330, 150], [0, 150], [0, 34]];
+  const add = (no, name, color, livery, n, rt, names) => BLINES.push({ no, name, color, livery, n, rt, names, stops: [], buses: [] });
+  add('1', 'Station - Airport', '#ef4444', 'cityred', 4, makeRoute([[-34, 3.5], [FP(sAt(3.5, -13.5), -13.5)[0], 3.5], FP(sAt(40, -13.5), -13.5), ...LEG.toRing.slice(1), ...lane(RS, 4.4), ...lane(HW, 8.4), ...lane(DW, 13), [-1478, 1613], [-1495.6, 1613], [-1495.6, 1777.5], [-1397.5, 1777.5], [-1397.5, 1919.5], [-1602.5, 1919.5], [-1602.5, 1772.5], [-1504.4, 1772.5], [-1504.4, 1587], [-1470, 1587], ...lane(rv(DW), 13), ...lane(rv(HW), 8.4), ...lane(rv(RS), 4.4), ...LEG.fromRing.slice(0, -1), ...LEG.toStation.slice(0, 2), ...C(192, 530)], busY), 'Heera Station,Kesar Circle,Maja Gate,Athanu Gate,SR Heera Mall,Golgappa Rd,City Minus,Mor Mahal,Heera Airport');if(BOOT.due())await BOOT.nap();
+  add('2', 'Besan - Dumroo Beach', '#3b82f6', 'cityblue', 3, makeRoute([...lane([[-600, DZ], [-1200, DZ], [-1985, DZ]], 13), ...lane([[-2030, DZ], [-2386, DZ]], 7.5), ...lane([[-2400, 1616], [-2400, 2350]], 3.2), ...lane([[-2400, 2350], [-2400, 1616]], 3.2), ...lane([[-2386, DZ], [-2030, DZ]], 7.5), ...lane([[-1985, DZ], [-1200, DZ], [-645, DZ]], 13), ...lane([[-600, DZ], [-400, DZ], [-350, 1599]], 8.4), ...lane([[-330, 1625], [-330, 1826]], 3), ...lane([[-345, 1840], [-545, 1840]], 3.4), ...lane([[-560, 1825], [-560, 1628]], 7.5)], hi), 'Athanu Gate,SR Heera Mall,Golgappa Rd,City Minus,Mor Mahal,Airport Gate,Dumroo Beach,Beach Promenade,Aaltu Rd,Besan');if(BOOT.due())await BOOT.nap();
+  add('3', 'Rangila - Amrood ring', '#22c55e', 'cityblue', 2, ROUTES.tapiN, 'Heera Station:-20:150,Lambi Gali,Gulmohar Bridge,Rangila,Causeway West,Rangila North,Amrood,Udaan,Asmani North,Asmani Rd');if(BOOT.due())await BOOT.nap();
+  add('3R', 'Amrood - Rangila ring', '#16a34a', 'cityblue', 2, ROUTES.tapiS, 'Heera Station:-20:150,Lambi Gali,Gulmohar Bridge,Rangila,Causeway West,Rangila North,Amrood,Udaan,Asmani North,Asmani Rd');if(BOOT.due())await BOOT.nap();
+  add('4', 'Athanu - Adrak ring', '#f59e0b', 'cityred', 2, ROUTES.tapiA, 'SR Heera Mall,Athanu Gate,Dadaji Bridge,Adrak,Dal Village,Cable Bridge,Golgappa Rd');if(BOOT.due())await BOOT.nap();
+  add('4R', 'Adrak - Athanu ring', '#d97706', 'cityred', 2, ROUTES.tapiB, 'SR Heera Mall,Athanu Gate,Dadaji Bridge,Adrak,Dal Village,Cable Bridge,Golgappa Rd');if(BOOT.due())await BOOT.nap();
+  { const K = [[-800, 970], [-745, 970], [-560, 970], [-398, 970], ...UPTS, [350, 1018], [388, 1028]], R = [[-797, 0], [-791, 150], [-800, 700], [-790, 900], [-790, 1044]];
+    add('5', 'Rangila - Adrak - Kadhiwada', '#a855f7', 'brts', 3, makeRoute([...lane(R, 3), ...lane([[-790, 1044], [-790, 985]], 3), ...lane(K.slice(1), 3.2), ...lane(rv(K.slice(1)), 3.2), ...lane([[-790, 950], [-790, 900], [-800, 700], [-791, 150], [-797, 0]], 3)], hi), 'Rangila,Rangila Rd,Adrak,Shanti Bridge,Kadhiwada'); };if(BOOT.due())await BOOT.nap();
+  add('6', 'Besan - Sapna City ring', '#ec4899', 'cityred', 2, makeRoute([...lane([[-560, 1625], [-560, 2335]], 7.5), ...lane([[-575, 2350], [-822, 2350]], 3.6), ...lane([[-822, 2350], [-575, 2350]], 3.6), ...lane([[-560, 2335], [-560, 2075]], 7.5), ...lane([[-575, 2060], [-778, 2060]], 3), ...lane([[-790, 2046], [-790, 1622]], 3), ...lane([[-775, DZ], [-645, DZ]], 13), [-600, 1591.6]], hi), 'VVIP Road,Sapna City,Canal Rd,Gajak Path,SR Heera Mall,Athanu Gate');if(BOOT.due())await BOOT.nap();
+  add('7', 'City Minus - Hajiri', '#14b8a6', 'cityblue', 2, ROUTES.nhNorth, 'Hajiri,Dal Village,Cable Bridge,City Minus');if(BOOT.due())await BOOT.nap();
+  add('7R', 'Hajiri - Telgas Colony', '#0d9488', 'cityblue', 2, ROUTES.nhSouth, 'Cable Bridge,Hajiri,Telgas Colony,Golgappa Rd');if(BOOT.due())await BOOT.nap();
+  add('8', 'Kesar Circle - Udhaar', '#f97316', 'brts', 3, makeRoute([[-136, 652], [-136, 1319.5], [236, 1319.5], [236, 1340.5], [-136, 1340.5], [-136, 1486], [-164, 1486], [-164, 652]]), 'Kesar Circle,Jalebi Marg,Udhaar Darwaja,Udhaar East,Kot Deewar');if(BOOT.due())await BOOT.nap();
+  add('9', 'Station - Asmani Rd', '#eab308', 'cityred', 2, makeRoute([[-3.5, 34], ...C(98, 258), [-3.2, -34], [-3.2, -133], [173, -133], [173, 440], [167, 440], [167, 153], [-3.5, 153]]), 'Heera Station,Sumo Dairy Rd,Asmani Rd,Asmani South');if(BOOT.due())await BOOT.nap();
+  add('10', 'Station - Riverfront - Rangila', '#06b6d4', 'cityblue', 2, makeRoute([...lane(old, 2.9), ...C(98, 258)], hi), 'Heera Station,Sumo Dairy Rd,Tapli Riverfront,Causeway West,Rangila,Gulmohar Bridge,Lambi Gali');if(BOOT.due())await BOOT.nap();
+  add('10R', 'Rangila - Riverfront - Station', '#0891b2', 'cityblue', 2, makeRoute([...lane(rv(old), 2.9), ...C(282, 442)], hi), 'Heera Station,Sumo Dairy Rd,Tapli Riverfront,Causeway West,Rangila,Gulmohar Bridge,Lambi Gali');if(BOOT.due())await BOOT.nap();
+  /* two long lines right across the map, so most trips need one change at most */
+  add('11', 'Kadhiwada - Ring Rd - Sapna City', '#be123c', 'cityred', 4, makeRoute([...lane(rv(KADO), 3.2), ...lane(rv(RPTS.slice(1)), 2.1), ...lane(rv(RINGN), 4.6), ...arc(-150, 620, 18, 98, 442), ...lane(RS, 4.4), ...lane(HW.filter(p => p[0] > -520), 8.4), [-538, 1608.4], [-552.5, 1626], ...lane([[-560, 1650], [-560, 2335]], 7.5), ...lane([[-575, 2350], [-822, 2350]], 3.6), ...lane([[-822, 2350], [-575, 2350]], 3.6), ...lane([[-560, 2335], [-560, 1626]], 7.5), [-553, 1591.6], ...lane(rv(HW.filter(p => p[0] > -520)), 8.4), ...lane(rv(RS), 4.4), ...arc(-150, 620, 18, 98, 442), ...lane(RINGN, 4.6), ...lane(RPTS.slice(1), 2.1), ...lane(KADO, 3.2)], busY), 'Kadhiwada,Kesar Circle,Maja Gate,Besan:-560:1760,VVIP Road,Sapna City');if(BOOT.due())await BOOT.nap();
+  { const A = [[0, 34], [0, 150], [-330, 150], [-445, 150], [-600, 150], [-768, 150], [-791, 150], [-800, 700], [-790, 900], [-790, 1060], [-985, 1060], [-985, 1170], [-985, 1500], [-985, DZ]];
+    add('12', 'Station - Rangila - Dumroo Beach', '#4f46e5', 'cityblue', 4, makeRoute([...lane(A.slice(0, -4), 3), ...lane([[-985, 1078], [-985, 1100], [-985, 1170], [-985, 1500], [-985, 1570]], 5), ...lane([[-1000, DZ], [-1985, DZ]], 13), ...lane([[-2030, DZ], [-2386, DZ]], 7.5), ...lane([[-2400, 1616], [-2400, 1720]], 3.2), ...lane([[-2400, 1720], [-2400, 1616]], 3.2), ...lane([[-2386, DZ], [-2030, DZ]], 7.5), ...lane([[-1985, DZ], [-1000, DZ]], 13), ...lane([[-985, 1570], [-985, 1500], [-985, 1170], [-985, 1100], [-985, 1078]], 5), ...lane(rv(A.slice(0, -4)), 3), ...C(98, 442)], hi), 'Heera Station,Lambi Gali,Gulmohar Bridge,Rangila Rd,Adrak,Dal Village,Cable Bridge,City Minus,Mor Mahal,Airport Gate,Dumroo Beach'); }if(BOOT.due())await BOOT.nap();
+  /* a shelter goes on the left-hand pavement, on level ground, clear of roads, walls, trees and bridges */
+  const free = (x, z, r) => !(nearRoad(x, z, r) || inRiver(x, z, 3) || inMall(x, z) || METRO.coord(x, z)?.o < 3.5 || (Math.abs(flyCoord(x, z).o) < 11 && flyCoord(x, z).s > -8 && flyCoord(x, z).s < FL + 8) || DECKS.some(d => { const c = d.coord(x, z); return c && c.o < d.half + 1.6; }) || footprints.some(f => Math.abs(f.cx - x) < f.w / 2 + 1 && Math.abs(f.cz - z) < f.d / 2 + 1) || colliders.some(c => c.circle ? Math.hypot(x - (c.cx || 0), z - (c.cz || 0)) < c.circle + 1 : x > c.x0 - 1 && x < c.x1 + 1 && z > c.z0 - 1 && z < c.z1 + 1) || TREE_AT.some(t => Math.abs(t[0] - x) < 3.2 && Math.abs(t[2] - z) < 3.2) || Math.abs(x - 101) < 26);
+  const spot = (rt, s) => { const q = sample(rt, s); if (q.y > 0.15 || q.cap < 7) return null; const lx = q.hz, lz = -q.hx; for (let d = 2.8; d < 19; d += 0.6) { const x = q.x + lx * d, z = q.z + lz * d; if (nearRoad(x, z, 1.1)) continue; for (let e = 0; e < 4.2; e += 0.7) { const X = x + lx * e, Z = z + lz * e; if ([-2.6, 0, 2.6].every(a => free(X + q.hx * a, Z + q.hz * a, 1))) return { x: X, z: Z, yaw: Math.atan2(-lx, -lz), hx: q.hx, hz: q.hz, d: d + e }; } return null; } return null; };
+  for (const L of BLINES) {
+    for (const n of L.names.split(',')) { const [nm, px, pz] = n.split(':'), p = S(nm), X = px ? +px : p.x, Z = pz ? +pz : p.z, runs = []; let run = null;
+      for (const q of L.rt.pts) { const d = Math.hypot(q.x - X, q.z - Z); if (d > p.near) { run = null; continue; } if (!run) runs.push(run = { d: 1e9, s: 0 }); if (d < run.d) { run.d = d; run.s = q.s; } }
+      for (const u of runs) {
+        let best = null, at = 0; for (const b of p.stops) for (let ds = -p.slide; ds <= p.slide; ds += 2) { const q = sample(L.rt, u.s + ds), dx = b.x - q.x, dz = b.z - q.z, side = dx * q.hz - dz * q.hx, al = Math.abs(dx * q.hx + dz * q.hz); if (q.y < 0.15 && al < 1.2 && side > 2 && side < 20 && b.hx * q.hx + b.hz * q.hz > 0.9) { best = b; at = u.s + ds; } }
+        if (!best) for (let k = 0; k * 4 <= p.slide && !best; k++) for (const e of k ? [1, -1] : [1]) { const v = best ? null : spot(L.rt, u.s + e * k * 4); if (v) { best = Object.assign(v, { p, lines: [] }); at = u.s + e * k * 4; p.stops.push(best); BSHELTER.push(best); solid(best.x + best.hz * 0.75, best.z - best.hx * 0.75, Math.abs(best.hx) > 0.7 ? 5 : 0.8, Math.abs(best.hx) > 0.7 ? 0.8 : 5); } }
+        if (!best) continue; at = ((at + 3.6) % L.rt.len + L.rt.len) % L.rt.len; if (L.stops.some(o => Math.abs(o.s - at) < 40)) continue;
+        if (!best.lines.includes(L.no)) best.lines.push(L.no); if (!p.lines.includes(L.no)) p.lines.push(L.no); L.stops.push({ L, p, s: at, sh: best });
+      };if(BOOT.due())await BOOT.nap(); }
+    L.stops.sort((a, b) => a.s - b.s); L.stops.forEach((o, i) => o.id = 'c' + L.no + '-' + i); L.rt.stops.push(...L.stops);
+    const hand = {}; for (const o of L.stops) hand[o.id] = { kind: 'city', cb: o, ready: m => m.waited > (busWaitsFor(m, o) ? 20 : 5) };
+    for (let i = 0; i < L.n; i++) { const m = addMover(makeBus(L.livery, 'DHAKKA LINK · સીટી બસ', L.no + ' · ' + L.name), L.rt, L.rt.len * (i + 0.3) / L.n, 12.5, 10.6, { handlers: hand, line: L }); L.buses.push(m); };if(BOOT.due())await BOOT.nap();
+  }
+  /* one name plate per place in a shared picture, one mesh for all shelters */
+  const used = BPLACE.filter(p => p.stops.length), H = 40, cv = document.createElement('canvas'); cv.width = 512; cv.height = 2048; const g = cv.getContext('2d'); g.textBaseline = 'middle';
+  used.forEach((p, i) => { const y = i * H; g.fillStyle = '#0f3d8a'; g.fillRect(0, y, 512, H); g.fillStyle = '#facc15'; g.fillRect(0, y + H - 4, 512, 4); g.fillStyle = '#fff'; g.font = '800 26px system-ui,sans-serif'; g.fillText(p.name, 10, y + 18, 270); let x = 502; g.font = '800 20px system-ui,sans-serif'; g.textAlign = 'center'; for (const n of p.lines.slice().reverse()) { const w = 14 + g.measureText(n).width; x -= w; g.fillStyle = BLINES.find(L => L.no === n).color; g.fillRect(x, y + 5, w - 4, 26); g.fillStyle = '#fff'; g.fillText(n, x + w / 2 - 2, y + 19); } g.textAlign = 'left'; });
+  const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4; const pos = [], uv = [], nor = [], quad = (b, w, h, y, f) => { const i = used.indexOf(b.p), v1 = 1 - i * H / 2048, v0 = 1 - (i * H + H) / 2048, nx = -b.hz * f, nz = b.hx * f, ax = nz, az = -nx, cx = b.x + nx * 0.96 * (f > 0 ? 1 : 1.02), cz = b.z + nz * 0.96 * (f > 0 ? 1 : 1.02); for (const [a, c] of [[-1, 0], [1, 0], [1, 1], [-1, 0], [1, 1], [-1, 1]]) { pos.push(cx + ax * a * w / 2, y + c * h, cz + az * a * w / 2); uv.push(a < 0 ? 0 : 1, c ? v1 : v0); nor.push(nx, 0, nz); } };
+  for (const b of BSHELTER) for (const f of [1, -1]) quad(b, 5.4, 0.42, 2.62, f);if(BOOT.due())await BOOT.nap();
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  const sm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0 }); nightGlow.push([sm, 0.9]); { const q = new THREE.Mesh(sg, sm); q.userData.dynamic = true; q.frustumCulled = false; scene.add(q); }
+  const im = scatter(bakeGeo([[B(5.6, 0.14, 2, 0, 3.1, 0), 0xe06a24], [B(5.5, 0.5, 1.84, 0, 2.83, 0), 0x0f3d8a], [B(5.2, 0.12, 1.9, 0, 0.1, 0), 0xc9c6bd], [B(4.9, 1.7, 0.06, 0, 1.5, -0.8), 0x9fc3d6], [B(3.6, 0.08, 0.42, -0.4, 0.58, -0.5), 0xe06a24], [B(0.08, 0.4, 0.36, -2, 0.36, -0.5), 0x64748b], [B(0.08, 0.4, 0.36, 1.2, 0.36, -0.5), 0x64748b], ...[-2.5, 2.5].flatMap(x => [-0.8, 0.8].map(z => [B(0.1, 3, 0.1, x, 1.55, z), 0x64748b]))]), vertexMat({ roughness: 0.7 }), BSHELTER.map(b => [b.x, 0.02, b.z, b.yaw, 1])); if (im) { im.userData.dynamic = true; im.frustumCulled = false; }
+}
 { /* autos on the depot road, private cars touring the whole city */
   ROUTES.depotRoad = makeRoute([[3.5, 34], [3.5, 73.6], [-22, 73.6], [-26, 71.9], [-22, 70.2], [-3.5, 70.2], [-3.5, 34], ...arc(0, 0, 17.8, 98, 442)]);;if(BOOT.due())await BOOT.nap();
   fleet(ROUTES.depotRoad, ['auto', 'bike', 'auto']);;if(BOOT.due())await BOOT.nap();
@@ -4431,7 +4480,7 @@ const POI = [ // name, icon, x, z, about, importance (1 = always shown), quick j
   ['Airport Runway', '🛫', AX, 2205, 'Runway 04 / 22, with airliners taking off.', 1, 'runway'],
   ['Railway underpass', '🛤️', 101, 150, 'Lit underpass on Lambi Gali Rd.', 3]
   ['Cable-Stayed Bridge', '🌁', -985, 1340, 'Twenty golden stays over the Tapli, from Athanu to Adrak.', 1], ['Dadaji Bridge', '🌁', -560, 1240, 'Four lanes over the Tapli river.', 2], ['Besan', '🏙️', -470, 1840, 'Apartments, cafes and malls around VVIP Road.', 2],
-  ['Dumroo Beach', '🏖️', -2412, 1640, 'Sand, surf, bhajiya stalls and the Arabian Sea.', 1, 'beach'], ['SR Heera Mall', '🛍️', -690, 1636, 'Walk in: three shopping floors, food court, FILMY and basement parking. Hisab Bhawan is opposite.', 1, 'vr'], ['Dumroo Long Flyover', '🌉', -980, 1606, 'Runs from SR Heera Mall towards Mor Mahal, over three junctions.', 1], ['Mor Mahal', '🏢', -1345, 1660, "Curved glass tower with Rani's studio, just after the long flyover and NH 53.", 1, 'montessa'], ['City Minus Multiplex', '🎬', -1150, 1660, 'Cinema with the pink fountain, beside the painted city flyover.', 1],
+  ['Dumroo Beach', '🏖️', -2412, 1640, 'Sand, surf, bhajiya stalls and the Arabian Sea.', 1, 'beach'], ['SR Heera Mall', '🛍️', -690, 1636, 'Walk in: three shopping floors, food court, FILMY and basement parking. Hisab Bhawan is opposite.', 1, 'vr'], ['Mor Mahal', '🏢', -1345, 1660, "Curved glass tower with Rani's studio, just after the NH 53 flyover.", 1, 'montessa'], ['City Minus Multiplex', '🎬', -1150, 1660, 'Cinema with the pink fountain, beside the painted city flyover.', 1],
   ['Moongdal Bridge', '🌁', -1240, 1355, 'NH 53 flyover and bridge towards Hajiri.', 1], ['Shanti Bridge', '🌁', -552, 970, 'Popcorn Pool.', 1], ['Gulmohar Bridge', '🌁', -600, 150, 'Old city to Rangila.', 1], ['Causeway', '🌁', -640, -400, 'The low crossing between Kakdigam and Rangila.', 2], ['Amrood Bridge', '🌁', 170, -790, 'Road bridge at Udaan, beside the railway bridge.', 1],
   ['My House', '🏠', HOME.x, HOME.z, 'Private. Sleep, save the game, watch TV and buy upgrades.', 1, 'home'],
   ...METRO_STOPS.map(m => [m.name + ' Metro', '🚇', m.x, m.z, 'Next: ' + [METRO_STOPS[m.i + 1], METRO_STOPS[m.i - 1]].filter(Boolean).map(q => q.name).join(' / ') + '. Fares ₹10 to ₹30. Near: ' + m.near + '.', 1])
@@ -4449,6 +4498,7 @@ const POI = [ // name, icon, x, z, about, importance (1 = always shown), quick j
 for (const [x, z] of PUMPS) if (!POI.some(p => p.icon === '⛽' && Math.hypot(p.x - x, p.z - z) < 20)) POI.push({ name: 'HP Petrol Pump', icon: '⛽', x, z, about: 'Drive in and fill the tank.', rank: 3 });;if(BOOT.due())await BOOT.nap();
 const CATS = { '🚇': 'metro', '🚉': 'go', '🚌': 'go', '🚍': 'go', '🚏': 'go', '🛬': 'air', '🛫': 'air', '🍽️': 'food', '🍔': 'food', '🏥': 'health', '💊': 'health', '⛽': 'fuel', '🛍️': 'shop', '🏠': 'home', '🏨': 'stay', '🎬': 'shop' };
 for (const p of POI) p.cat = CATS[p.icon] || 'sight';
+for (const b of BPLACE) if (b.stops.length) POI.push({ name: b.name + ' bus stop', icon: '🚏', x: b.stops[0].x, z: b.stops[0].z, about: 'City bus ' + b.lines.join(', ') + '. Stand at the shelter and press [E].', rank: 3, cat: 'bus' });
 /* the city drawn as vectors, so it stays sharp at every zoom */
 function paintCity(g, k) {
   const line = (pts, width, color) => { g.strokeStyle = color; g.lineWidth = Math.max(width, 1.4 / k); g.lineJoin = g.lineCap = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
@@ -4567,6 +4617,7 @@ function drawMap() {
   const g = wg, k = WM.k, D = WM.dpr, sx = x => (x - WM.x) * k + WM.w / 2, sy = z => (z - WM.z) * k + WM.h / 2, seen = (x, y, m = 30) => x > -m && y > -m && x < WM.w + m && y < WM.h + m;
   g.setTransform(D, 0, 0, D, 0, 0); g.fillStyle = '#16202a'; g.fillRect(0, 0, WM.w, WM.h);
   g.setTransform(D * k, 0, 0, D * k, D * (WM.w / 2 - WM.x * k), D * (WM.h / 2 - WM.z * k)); paintCity(g, k);
+  if (WM.cat === 'bus') BLINES.forEach((L, i) => { g.strokeStyle = L.color; g.lineWidth = 3.2 / k; g.lineJoin = 'round'; g.beginPath(); L.rt.pts.forEach((p, j) => { if (j % 3 === 0) j ? g.lineTo(p.x, p.z) : g.moveTo(p.x, p.z); }); g.closePath(); g.stroke(); });
   if (WM.route) for (const [w, c] of [[9, '#581c87'], [5, '#e879f9']]) { g.strokeStyle = c; g.lineWidth = w / k; g.lineJoin = g.lineCap = 'round'; g.beginPath(); const m = me(); g.moveTo(m.x, m.z); for (const p of WM.route) g.lineTo(p[0], p[1]); g.lineTo(WM.way.x, WM.way.z); g.stroke(); }
   g.setTransform(D, 0, 0, D, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle';
   /* road names, turned along the road */
@@ -4648,7 +4699,6 @@ const INTRO = [ // seconds, camera from, camera to, look at (null = the airliner
   [4, [-860, 40, 1500], [-870, 34, 1440], [-985, 22, 1335], 'Tapli river and the cable-stayed bridge'],
   [5.5, [-222, 62, 850], [-175, 40, 1010], [-95, 14, 925], 'Second Flyover and Kadhiwada interchange'],
   [5.5, [4, 13, 1342], [-52, 9, 1342], [-150, 8, 1326], 'Udhaar Darwaja and BRTS'],
-  [5.5, [-700, 24, 1585], [-790, 20, 1588], [-960, 8, 1600], 'The long Dumroo flyover'],
   [5, [-1286, 9, 1606], [-1308, 14, 1604], [-1345, 20, 1650], 'Mor Mahal, Dumroo Rd'],
   [5, [AX - 70, 26, 1868], [AX + 40, 20, 1872], [AX, 6, 1940], 'Heera International Airport'],
   [6, [-2404, 13, 1560], [-2430, 8, 1610], [-2540, 1, 1760], 'Dumroo Beach and the Arabian Sea']
@@ -4791,14 +4841,14 @@ let ride = null;
 const place = (x, z, y, yaw) => { setMode('walk'); Object.assign(walk, { x, z, yaw, pitch: 0 }); Object.assign(walker, { x, z, y }); };
 const fade = fn => { $('fade').classList.add('on'); setTimeout(() => { fn(); setTimeout(() => $('fade').classList.remove('on'), 120); }, 320); };
 function beginRide(r) { ride = r; r.view = 0; document.body.classList.add('riding'); $('rideHud').classList.remove('hide'); for (const k in keys) keys[k] = false; }
-function endRide(x, z, y, yaw) { ride = null; $('fade').classList.remove('on'); document.body.classList.remove('riding'); $('rideHud').classList.add('hide'); $('travel').classList.add('hide'); $('porthole').classList.add('hide'); place(x, z, y, yaw); showHud(); }
+function endRide(x, z, y, yaw) { ride = null; $('rideOff').classList.add('hide'); $('fade').classList.remove('on'); document.body.classList.remove('riding'); $('rideHud').classList.add('hide'); $('travel').classList.add('hide'); $('porthole').classList.add('hide'); place(x, z, y, yaw); showHud(); }
 function rideText(a, b) { $('rideTitle').textContent = a; $('rideSub').textContent = b; }
 /* --- tickets: buy at a counter, board on the platform, step out on the street at the other end --- */
-const trip = { metro: null, rail: null }; let pass = null, onPlatform = false;
-function drawBadge() { const t = trip.metro ? '🚇 ' + trip.metro.name : trip.rail ? '🚆 ' + trip.rail.name : pass ? '✈️ ' + pass[0] : ticket ? '🎫 Platform' : ''; $('ticketBadge').textContent = t || '🎫 No ticket'; $('ticketBadge').classList.toggle('on', !!t); }
+const trip = { metro: null, rail: null, bus: null }; let pass = null, onPlatform = false;
+function drawBadge() { const t = trip.metro ? '🚇 ' + trip.metro.name : trip.rail ? '🚆 ' + trip.rail.name : trip.bus ? '🚌 ' + trip.bus.to.name : pass ? '✈️ ' + pass[0] : ticket ? '🎫 Platform' : ''; $('ticketBadge').textContent = t || '🎫 No ticket'; $('ticketBadge').classList.toggle('on', !!t); }
 $('ticketBadge').onclick = () => {
   $('ticketBadge').blur(); if (panelData) return closePanel(); const rows = [], drop = fn => [['Discard ticket', () => { fn(); drawBadge(); closePanel(); toast('Ticket discarded'); }]];
-  if (trip.metro) rows.push({ name: '🚇 Metro to ' + trip.metro.name, price: 'Valid', info: ['Take the stairs of any metro station up to the platform, then press [E] to board.'], acts: drop(() => trip.metro = null) }); if (trip.rail) rows.push({ name: '🚆 Train to ' + trip.rail.name, price: 'Valid', info: [cityAt(walk.x, walk.z) ? 'Walk through the station hall to the platform, then press [E] to board.' : 'Go up to any platform of Heera Railway Station, then press [E] to board.'], acts: drop(() => { trip.rail = null; ticket = null; }) });
+  if (trip.metro) rows.push({ name: '🚇 Metro to ' + trip.metro.name, price: 'Valid', info: ['Take the stairs of any metro station up to the platform, then press [E] to board.'], acts: drop(() => trip.metro = null) }); if (trip.bus) rows.push({ name: '🚌 Bus to ' + trip.bus.to.name, price: 'Valid', info: trip.bus.legs.slice(trip.bus.i).map(l => 'Line ' + l.L.no + ': ' + l.from.p.name + ' → ' + l.to.p.name), acts: drop(() => trip.bus = null) }); if (trip.rail) rows.push({ name: '🚆 Train to ' + trip.rail.name, price: 'Valid', info: [cityAt(walk.x, walk.z) ? 'Walk through the station hall to the platform, then press [E] to board.' : 'Go up to any platform of Heera Railway Station, then press [E] to board.'], acts: drop(() => { trip.rail = null; ticket = null; }) });
   if (pass) rows.push({ name: '✈️ Flight to ' + pass[0], price: 'Valid', info: ['Go through security to the gate at the back of the airport terminal.'], acts: drop(() => pass = null) }); if (ticket && !trip.rail) rows.push({ name: '🎫 Platform ticket', price: 'Valid', info: ['Entry to Platforms 1 to 6. It ends when you leave the platforms.'], acts: drop(() => ticket = null) });
   if (!rows.length) return toast('Buy tickets at a metro, railway or airport counter'); openPanel({ title: '🎫 My tickets', sub: 'One ticket is one journey', rows });
 };;if(BOOT.due())await BOOT.nap();
@@ -4880,7 +4930,7 @@ $('rideSkip').onclick = () => { $('rideSkip').blur(); if (ride) ride.skip(); };;
 /* --- jobs --- */
 const FOOD = /THALI|SWEETS|LOCHO|KACHORI|KADHAI|GATHIYA|BURGER BHAI|ZAIKA|COFFEE|CAFE/i, twoWheel = k => k === 'scooter' || k === 'bike';
 let job = null;
-const pickPlace = (from, min, max, test = () => true) => { const all = POI.filter(p => !p.pin && p.cat !== 'metro' && p.go !== 'home' && test(p)).map(p => [p, Math.hypot(p.x - from.x, p.z - from.z)]).filter(a => a[1] > min && a[1] < max); return all.length ? all[Math.floor(Math.random() * all.length)][0] : null; };
+const pickPlace = (from, min, max, test = () => true) => { const all = POI.filter(p => !p.pin && p.cat !== 'metro' && p.cat !== 'bus' && p.go !== 'home' && test(p)).map(p => [p, Math.hypot(p.x - from.x, p.z - from.z)]).filter(a => a[1] > min && a[1] < max); return all.length ? all[Math.floor(Math.random() * all.length)][0] : null; };
 const streetSpot = p => { const s = roadSpot(p); return s && { name: p.name, icon: p.icon, x: s.x, z: s.z, about: p.about, a: s.a, kerb: s.kerb }; };
 function bringVehicle(k) { const v = vehicles[k], m = me(); if (mode === k) return true; if (cityAt(m.x, m.z)) { toast('Your vehicles are in Heera. Take the train back first.'); return false; } const s = roadSpot({ x: m.x, z: m.z }); if (!s) { toast('Go to a street first.'); return false; } if (vehicles[mode]) vehicles[mode].v = 0;
   for (const d of [0, 6, -6, 11, -11, 16, -16]) { const x = s.x + Math.sin(s.a) * d, z = s.z + Math.cos(s.a) * d, hit = (o, a) => o !== v && o.mesh.visible && Math.abs(o.x - x) < 12 && Math.abs(o.z - z) < 12 && Math.abs(o.y) < 2 && boxHit(x, z, s.a, v.len / 2 + 0.8, v.hw + 0.4, o.x, o.z, a, o.len / 2, o.hw || 1); if (blocked(x, z, v.rad) || Object.values(vehicles).some(o => hit(o, o.a)) || movers.some(m => hit(m, m.yaw))) continue; s.x = x; s.z = z; break; }   // never inside another vehicle
@@ -4918,12 +4968,82 @@ function homePanel() {
 }
 const showHome = () => HOME_EXTRAS.forEach((m, i) => m.visible = i < S.home); showHome();;if(BOOT.due())await BOOT.nap();
 
+/* --- city bus: choose a place at any shelter, get on when the bus stops, ride through the traffic, change lines where needed --- */
+const busGap = (rt, a, b) => ((b - a) % rt.len + rt.len) % rt.len;
+const busWaitsFor = (m, o) => mode === 'walk' && !ride && trip.bus && trip.bus.legs[trip.bus.i].from === o && Math.hypot(walk.x - o.sh.x, walk.z - o.sh.z) < 30;
+const nearShelter = () => mode === 'walk' && walker.y < 2 ? BSHELTER.find(b => Math.hypot(b.x - walk.x, b.z - walk.z) < 9) : null;
+/* cheapest way from one place to every other: riding distance plus a fixed cost for each change */
+function busPlans(from) {
+  const best = new Map([[from, { cost: 0, legs: [] }]]), open = [from];
+  while (open.length) {
+    open.sort((a, b) => best.get(a).cost - best.get(b).cost); const p = open.shift(), w = best.get(p);
+    for (const L of BLINES) for (const a of L.stops) if (a.p === p) for (const b of L.stops) if (b.p !== p) { const d = busGap(L.rt, a.s, b.s), c = w.cost + d + 900, o = best.get(b.p); if (!o || c < o.cost - 0.01) { best.set(b.p, { cost: c, legs: [...w.legs, { L, from: a, to: b, d }] }); if (!open.includes(b.p)) open.push(b.p); } }
+  }
+  best.delete(from); return best;
+}
+const busEta = o => { let t = 1e9; for (const m of o.L.buses) { if (m.stop && m.stop.cb === o) return 0; const d = busGap(o.L.rt, m.s, o.s); t = Math.min(t, d / 9.5 + o.L.stops.filter(q => q !== o && busGap(o.L.rt, m.s, q.s) < d).length * 6); } return t; };
+/* nobody waits for long: a bus that is far out of sight takes the next slot on the line */
+function callBus(o, late) {
+  if (late ? o.L.buses.some(m => busGap(o.L.rt, m.s, o.s) < 130 || (m.stop && m.stop.cb === o)) : busEta(o) < 28) return; const rt = o.L.rt, unseen = (x, z) => Math.hypot(x - camera.position.x, z - camera.position.z) > (quality === 'low' ? 100 : 150), idle = o.L.buses.filter(m => unseen(m.x, m.z) && (!ride || ride.bus !== m)).sort((a, b) => busGap(rt, b.s, o.s) - busGap(rt, a.s, o.s))[0]; if (!idle) return;
+  for (let back = 110; back < 330; back += 15) { const q = sample(rt, o.s - back); if (!unseen(q.x, q.z) || movers.some(m => m !== idle && Math.abs(m.x - q.x) < 12 && Math.abs(m.z - q.z) < 12 && Math.abs(m.y - q.y) < 3)) continue; Object.assign(idle, { s: busGap(rt, 0, o.s - back), v: 8, stop: null, waited: 0, done: -1, x: q.x, y: q.y, z: q.z, yaw: Math.atan2(q.hx, q.hz), ox: 0, oz: 0, ow: 0, lat: 0, pass: null }); return; }
+}
+const shelterSpot = b => [b.x - b.hz * 0.9 + b.hx * 1.5, b.z + b.hx * 0.9 + b.hz * 1.5, Math.atan2(-b.hx, b.hz) + 0.5];
+function waitAt(o, say) { const b = o.sh; if (Math.hypot(walk.x - b.x, walk.z - b.z) > 9) { const [x, z, yaw] = shelterSpot(b); fade(() => place(x, z, 0.1, yaw)); } callBus(o); drawBadge(); updateAction(); toast(say + '🚌 Wait for line ' + o.L.no + ', then press [E] to get on'); }
+function busPanel(b) {
+  const plans = [...busPlans(b.p)].sort((x, y) => x[1].cost - y[1].cost), rows = plans.map(([p, w]) => { const km = w.legs.reduce((t, l) => t + l.d, 0) / 1000, fare = Math.min(30, 10 + 5 * Math.floor(km / 1.5));
+    return { name: p.name, price: rs(fare), info: [...w.legs.map((l, i) => (i ? '🔁 Change to line ' : '🚌 Line ') + l.L.no + ': ' + l.from.p.name + ' → ' + l.to.p.name), `📏 ${km.toFixed(1)} km · ${w.legs.length > 1 ? w.legs.length - 1 + ' change' + (w.legs.length > 2 ? 's' : '') : 'direct'}`], acts: [['Pay ' + rs(fare), () => { if (spend(fare)) { trip.bus = { to: p, legs: w.legs, i: 0 }; closePanel(); waitAt(w.legs[0].from, ''); } }, true]] }; });
+  openPanel({ title: '🚌 Where to?', sub: b.p.name + ' · lines ' + b.p.lines.join(', '), rows });
+}
+function busAction() {
+  const b = nearShelter(); if (!trip.bus) return b ? ['🚌 City bus: choose a place', () => busPanel(b)] : null;
+  const l = trip.bus.legs[trip.bus.i], o = l.from, m = l.L.buses.find(q => q.stop && q.stop.cb === o); if (Math.hypot(walk.x - o.sh.x, walk.z - o.sh.z) < 18 && m) return ['🚌 Get on line ' + l.L.no + ' to ' + l.to.p.name, () => rideBus(m)];
+  if (!b) return null; const t = Math.round(busEta(o)); if (b.p === o.p) return ['🚌 Line ' + l.L.no + ' to ' + l.to.p.name + ' · ' + (t > 2 ? t + ' s' : 'arriving'), () => busPanel(b)];
+  const w = busPlans(b.p).get(trip.bus.to); return w ? ['🚌 Go on to ' + trip.bus.to.name + ' from here', () => { trip.bus = { to: trip.bus.to, legs: w.legs, i: 0 }; waitAt(w.legs[0].from, ''); }] : null;
+}
+/* seats, poles, driver and passengers, seen from inside */
+let busCabin = null;
+function cabin() {
+  if (busCabin) return busCabin; const p = [[B(2.56, 0.08, 10.3, 0, 0.95, 0), 0x59616b], [B(2.56, 0.06, 10.3, 0, 3.14, 0), 0xe8e6df], [B(2.5, 0.5, 0.5, 0, 1.5, 4.9), 0x23282e], [B(0.06, 1.2, 1.2, -0.05, 1.55, 3.4), 0x8b9197], [B(2.5, 0.35, 0.1, 0, 3.0, 5.1), 0x23282e], [B(2.5, 1.2, 0.08, 0, 1.55, -5.1), 0xdfe3e6]], seat = (x, z, c) => p.push([B(0.96, 0.12, 0.46, x, 1.42, z), c], [B(0.96, 0.72, 0.09, x, 1.82, z - 0.26), c], [B(0.9, 0.4, 0.06, x, 1.18, z), 0x3b4148], [B(0.96, 0.05, 0.05, x, 2.24, z - 0.28), 0xf2b90f]);
+  for (const s of [-1, 1]) for (let z = -5.05; z < 5.2; z += 1.263) if (s < 0 || z < 3 || z > 4.5) p.push([B(0.08, 1.1, 0.12, s * 1.27, 2.55, z), 0xdfe3e6]);
+  p.push([B(2.5, 0.9, 0.08, 0, 1.35, 5.14), 0xdfe3e6], [B(0.09, 1.3, 0.09, -1.24, 2.4, 5.1), 0x23282e], [B(0.09, 1.3, 0.09, 1.24, 2.4, 5.1), 0x23282e]); for (const s of [-1, 1]) p.push([B(0.06, 0.32, 10.3, s * 1.27, 3, 0), 0xdfe3e6]);
+  for (const s of [-1, 1]) { p.push([B(0.06, 1.1, s > 0 ? 7.9 : 10.3, s * 1.27, 1.5, s > 0 ? -1.2 : 0), 0xdfe3e6], [B(0.07, 0.07, 10.2, s * 1.26, 2.08, 0), 0x23282e], [B(0.04, 0.04, 8, s * 0.42, 2.92, -0.8), 0xf2b90f]); for (let z = -4.5; z < 2.6; z += 1.02) seat(s * 0.76, z, 0x1d4ed8); for (const z of [-3.6, -1.4, 0.8, 2.7]) p.push([B(0.045, 2.1, 0.045, s * 0.3, 2.05, z), 0xf2b90f]); for (let z = -4.2; z < 2.6; z += 0.8) p.push([B(0.03, 0.26, 0.03, s * 0.42, 2.76, z), 0x2b2f35], [B(0.03, 0.03, 0.16, s * 0.42, 2.63, z), 0x2b2f35]); }
+  seat(-0.7, 3.55, 0x23282e); p.push([new THREE.TorusGeometry(0.24, 0.025, 6, 18).rotateX(-0.9).translate(-0.7, 1.95, 4.35), 0x111418]);
+  busCabin = new THREE.Group(); const v = new THREE.Mesh(bakeGeo(p), vertexMat({ roughness: 0.75, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0.12 })); busCabin.add(v);
+  const pose = { ...RIDE_POSE, ua: -0.5, fa: -0.7, lean: 0, wide: 0.03 }; for (const [k, x, z] of [['office', -0.7, 3.5], ['casual', 0.95, 1.6], ['longskirt', -0.95, 0.6], ['student', -0.55, 0.6], ['pattern', 0.55, -0.45], ['suit', -0.95, -1.45], ['dress', 0.95, -2.5], ['casual', -0.55, -3.5]]) { const h = new THREE.Mesh(posedHuman(k, pose, null, k === 'casual' || k === 'student' ? pick(SHIRTS) : null), bikeMat); h.position.set(x, 0.52, z - 0.05); busCabin.add(h); }
+  return busCabin;
+}
+const busEye = new THREE.Vector3(), busLook = new THREE.Vector3();
+function rideBus(m) {
+  const l = trip.bus.legs[trip.bus.i], L = l.L, total = Math.max(1, busGap(L.rt, l.from.s, l.to.s)), cab = cabin(); let off = false, gone = false, slow = 0; L.buses.forEach(b => b.speed = b === m ? 15.5 : 12.5); m.waited = Math.max(m.waited, 18.8);
+  const leave = o => { if (gone) return; gone = true; m.speed = 12.5; const last = trip.bus.i >= trip.bus.legs.length - 1, there = o === l.to; let next = null; if (there && !last) { trip.bus.i++; next = trip.bus.legs[trip.bus.i].from; } else trip.bus = null;
+    fade(() => { m.mesh.remove(cab); m.mesh.children[0].visible = true; const [x, z, yaw] = shelterSpot((next || o).sh); endRide(x, z, 0.1, yaw); showArrive('🚌', o.p.name, next ? 'Change here to line ' + next.L.no : 'Lines ' + o.p.lines.join(', ')); if (next) waitAt(next, ''); else { drawBadge(); updateAction(); } }); };
+  beginRide({ kind: 'bus', bus: m, view: 0, cut: true, off() { off = !off; $('rideOff').classList.toggle('on', off); }, skip() { if (gone) return; trip.bus.i = trip.bus.legs.length - 1; const o = trip.bus.legs[trip.bus.i].to; gone = true; m.speed = 12.5; trip.bus = null; fade(() => { m.mesh.remove(cab); m.mesh.children[0].visible = true; const [x, z, yaw] = shelterSpot(o.sh); endRide(x, z, 0.1, yaw); showArrive('🚌', o.p.name, 'Lines ' + o.p.lines.join(', ')); drawBadge(); updateAction(); }); },
+    update(dt) {
+      const a = m.yaw + m.ow, sx = Math.sin(a), sz = Math.cos(a), y = m.mesh.position.y, at = (u, v, w) => busEye.set(m.x + sz * u + sx * w, y + v, m.z - sx * u + sz * w); walk.x = walker.x = m.x; walk.z = walker.z = m.z; walker.y = m.y;
+      slow = !m.stop && m.v < 0.3 ? slow + dt : 0; if (slow > 5) { slow = 0; m.ghost = 3; }
+      if (!gone && m.stop && m.stop.cb && m.waited > 0.5 && m.waited < 18 && (m.stop.cb === l.to || (off && m.stop.cb !== l.from))) return leave(m.stop.cb);
+      const left = busGap(L.rt, m.s, l.to.s), ahead = L.stops.filter(o => o !== l.from || m.stop?.cb !== o).map(o => [busGap(L.rt, m.s, o.s), o]).filter(q => q[0] <= left + 0.5).sort((p, q) => p[0] - q[0]);
+      if (ticks % 12 === 0) { rideText('Line ' + L.no + ' → ' + l.to.p.name, m.stop ? 'At ' + (m.stop.cb ? m.stop.cb.p.name : 'the stop') : (ahead[0] ? 'Next: ' + ahead[0][1].p.name : '') + ' · ' + metres(left) + ' left'); $('rideBar').style.width = Math.max(0, Math.min(100, (1 - left / total) * 100)) + '%'; }
+      const inside = this.view > 0; m.mesh.children[0].visible = !inside; if (inside !== (cab.parent === m.mesh)) inside ? m.mesh.add(cab) : m.mesh.remove(cab); camera.up.set(0, 1, 0);
+      if (this.view === 1) { camera.position.copy(at(0.12, 2.5, -2.2)); camera.lookAt(at(0.1, 2.2, 9)); } else if (this.view === 2) { camera.position.copy(at(0.72, 2.42, -0.15)); camera.lookAt(at(9, 1.7, 4.5)); }
+      else { at(2.4, 6.2, -14.5); this.cut ? camera.position.copy(busEye) : camera.position.lerp(busEye, 1 - Math.pow(0.002, dt)); camera.position.y = Math.max(camera.position.y, 1.2); busLook.set(m.x + sx * 5, y + 2, m.z + sz * 5); camera.lookAt(busLook); } this.cut = inside;
+    } });
+  $('rideOff').classList.remove('hide', 'on');
+}
+$('rideOff').onclick = () => { $('rideOff').blur(); if (ride && ride.off) ride.off(); };
+const sd = v => seedOf(Math.abs(Math.round(v)));
+const metresAway = (x, z) => Math.hypot(x - camera.position.x, z - camera.position.z);
+function updateCityBus() {
+  if (trip.bus && !ride && ticks % 40 === 0 && mode === 'walk') { const o = trip.bus.legs[trip.bus.i].from; if (Math.hypot(walk.x - o.sh.x, walk.z - o.sh.z) < 40) { trip.bus.wait = trip.bus.leg === o ? trip.bus.wait + 1 : 0; trip.bus.leg = o; callBus(o, trip.bus.wait > 40); } }
+  if (walker.y < 3 || mode !== 'walk') for (const b of BSHELTER) if (metresAway(b.x, b.z) < 95) { const n = 1 + Math.floor(sd(b.p.i * 5 + b.x) * 3); for (let k = 0; k < n; k++) { const u = -1.9 + k * 1.15, w = 0.35; putPerson(Math.floor(sd(b.x + k * 7) * 8), b.x + b.hx * u - b.hz * w, 0.17, b.z + b.hz * u + b.hx * w, b.yaw + (sd(k + b.z) - 0.5) * 0.8, 0, 0, k === 1 ? 2 : 0, sd(b.z + k)); } }
+}
 /* --- what [E] does here --- */
 function actionHere() {
   if (ride || menuOpen || intro || WM.open || panelData) return null;
   const v = vehicles[mode], m = me();
   if (v) { const pump = PUMPS.find(p => Math.hypot(p[0] - v.x, p[1] - v.z) < 24); if (pump && S.fuel < 97 && Math.abs(v.v) < 4) { const cost = Math.ceil((100 - S.fuel) * 1.5); return ['⛽ Fill the tank · ' + rs(cost), () => { if (spend(cost, '⛽ Tank full')) { S.fuel = 100; showHud(); saveGame(); } }]; } return null; }
   if (mode !== 'walk') return null; if (inMall(walk.x, walk.z)) return mallAction();
+  const bs = busAction(); if (bs) return bs;
   const kio = !trip.metro && walker.y < 2 && KIOSKS.find(k => Math.hypot(k.x - walk.x, k.z - walk.z) < 2.6); if (kio) return ['🎫 Buy Metro Ticket', () => metroPanel(kio.m)];
   if (!trip.rail && !ticket && walker.y < 2 && Math.abs(walk.x - 62) < 5 && Math.abs(Math.abs(walk.z) - 30.4) < 1.9) return ['🎫 Buy Railway Ticket', () => railPanel(HOME_CITY)];
   const st = trip.metro && walker.y > PLAT - 1.5 && nearStation(); if (st && st !== trip.metro) { const d = trip.metro; return ['🚇 Board Metro to ' + d.name, () => startMetro(st, d)]; }
@@ -4947,7 +5067,7 @@ addEventListener('keydown', e => {
 }, true);;if(BOOT.due())await BOOT.nap();
 let burnt = 0;
 function updateGame(dt) {
-  tickClock(dt); updateCities(dt); updateBoards(); updateTv(); if (ticket === 'platform' && mode === 'walk' && !ride) { if (walker.y > 8) onPlatform = true; else if (onPlatform && walker.y < 0.5) { ticket = null; onPlatform = false; drawBadge(); } } updateMetro(dt); updateJob(dt); if (ticks % 10 === 0) updateAction();
+  tickClock(dt); updateCities(dt); updateBoards(); updateTv(); if (ticket === 'platform' && mode === 'walk' && !ride) { if (walker.y > 8) onPlatform = true; else if (onPlatform && walker.y < 0.5) { ticket = null; onPlatform = false; drawBadge(); } } updateMetro(dt); updateCityBus(dt); updateJob(dt); if (ticks % 10 === 0) updateAction();
   const v = vehicles[mode]; if (v && !WM.open) { S.fuel = Math.max(0, S.fuel - Math.abs(v.v) * dt / 90); burnt += dt; if (burnt > 20) { burnt = 0; saveGame(); } if (S.fuel === 0 && ticks % 400 === 0) toast('⛽ Tank empty: drive slowly to a petrol pump'); }
   for (const k in vehicles) { const o = vehicles[k]; if (o.rider) o.rider.visible = mode === k; const far = Math.hypot(o.x - camera.position.x, o.z - camera.position.z) > 260; o.mesh.visible = !far; }
 }
