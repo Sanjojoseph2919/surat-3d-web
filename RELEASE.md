@@ -12,7 +12,8 @@
 - [x] Poki build: SDK loading, gameplay and commercialBreak calls; no other servers are asked
 - [x] An ad can only come after a finished job, at most every 3 minutes, with the sound off. No rewarded ads
 - [x] Touch buttons on a phone
-- [x] All shop, company, transport and place names are made up (city, signs, maps, tickets, the statue circle)
+- [x] Shop, company and place names are made up (city, signs, maps, tickets, the statue circle)
+- [ ] GSRTC (buses, bus station) and HP (petrol pumps) are still real names. CrazyGames asks for original names: decide before sending
 
 The SDK calls were tested with a stand-in, because the real ones only answer on the portals.
 

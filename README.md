@@ -44,4 +44,4 @@ The game picks a tier from the graphics card. Change it under **Settings**: Ultr
 
 ## Names
 
-The cities, roads, shops, companies and transport services in this game are fictional. They stand for no real business, public body or person.
+Most cities, roads, shops and companies in this game are made up. GSRTC and HP are used only as signs in the city; this game is not made, paid for or approved by them.
