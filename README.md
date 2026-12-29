@@ -1,6 +1,6 @@
 # NH-48: West India Open World (Web / Three.js edition)
 
-A browser game along National Highway 48. Chapter 1 is Surat, Gujarat: drive, walk, and take the metro, trains and flights. Built with Three.js r128. Everything the game needs is inside `index.html`, so it also runs offline.
+A browser game along National Highway 48. Chapter 1 is Heera, a made-up diamond city: drive, walk, and take the metro, trains and flights. Built with Three.js r128. Everything the game needs is inside `index.html`, so it also runs offline.
 
 The Godot PC version lives in its own repository, `surat-3d-godot-pc`.
 
@@ -30,7 +30,7 @@ Phones and tablets get on-screen buttons.
 
 ## Graphics
 
-The game picks a tier from the graphics card. Change it under **Settings**: Ultra-Lite (no graphics card, phones), Balanced (GTX 1650 class) or Ultra (RTX class).
+The game picks a tier from the graphics card. Change it under **Settings**: Ultra-Lite (no graphics card, phones), Balanced (4 GB graphics card) or Ultra (strong graphics card).
 
 ## Folders
 
@@ -40,4 +40,8 @@ The game picks a tier from the graphics card. Change it under **Settings**: Ultr
 | `exports/` | Draco-compressed `.glb` models and `manifest.json`, the list of extra models to load |
 | `previews/` | Stand-alone model viewers |
 | `tools/build.py` | Makes the zips for itch.io, CrazyGames and Poki in `dist/`; see `RELEASE.md` |
-| `tools/surat_export.py` | Blender script that exports models and updates the manifest |
+| `tools/export_glb.py` | Blender script that exports models and updates the manifest |
+
+## Names
+
+The cities, roads, shops, companies and transport services in this game are fictional. They stand for no real business, public body or person.

@@ -1,4 +1,4 @@
-"""Surat City 3D: one-click .glb export for Blender 4.2 or newer.
+"""NH-48: one-click .glb export for Blender 4.2 or newer.
 
 1. Select the finished objects of ONE asset. Your originals are not changed.
 2. Fill in the five settings below, then press Run Script in the Scripting tab.
@@ -7,7 +7,7 @@
 import bpy, json, os
 from mathutils import Matrix, Vector
 
-NAME = "surat_railway_station"      # file name without .glb
+NAME = "heera_railway_station"      # file name without .glb
 FOLDER = "landmarks"                # landmarks, vehicles, transit or characters
 AT = None                           # game position [x, y, z]; None = export only, do not place it in the city
 TURN = 0.0                          # turn about the vertical axis, in radians
