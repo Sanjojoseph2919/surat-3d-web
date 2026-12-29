@@ -14,3 +14,6 @@ __pycache__/
 *.tmp
 *.bak
 *.blend1
+
+# uploads made by tools/build.py
+dist/

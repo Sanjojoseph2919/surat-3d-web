@@ -1,6 +1,6 @@
-# Surat 3D Open-World (Web / Three.js Edition)
+# NH-48: West India Open World (Web / Three.js edition)
 
-A browser game set in Surat, Gujarat: drive, walk, and take the metro, trains and flights. Built with Three.js r128. Everything the game needs is inside `index.html`, so it also runs offline.
+A browser game along National Highway 48. Chapter 1 is Surat, Gujarat: drive, walk, and take the metro, trains and flights. Built with Three.js r128. Everything the game needs is inside `index.html`, so it also runs offline.
 
 The Godot PC version lives in its own repository, `surat-3d-godot-pc`.
 
@@ -24,6 +24,7 @@ Open `index.html` in a browser, or use a local server, which also lets the game 
 | J | Jobs and garage |
 | H | Horn |
 | G | Full screen |
+| Esc | Pause |
 
 Phones and tablets get on-screen buttons.
 
@@ -38,4 +39,5 @@ The game picks a tier from the graphics card. Change it under **Settings**: Ultr
 | `index.html` | The complete game |
 | `exports/` | Draco-compressed `.glb` models and `manifest.json`, the list of extra models to load |
 | `previews/` | Stand-alone model viewers |
+| `tools/build.py` | Makes the zips for itch.io, CrazyGames and Poki in `dist/`; see `RELEASE.md` |
 | `tools/surat_export.py` | Blender script that exports models and updates the manifest |
