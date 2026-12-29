@@ -4981,7 +4981,7 @@ async function mergeStatic(parent, cell, tint = true) {
 
 /* ================= graphics features 1-11 (each can be switched on its own) ================= */
 const FX_NAMES = ['Detailed car', 'Clearcoat flake paint', 'Dynamic reflections', 'Parallax paving', 'Leaf translucency', 'Cascaded shadows', 'Water ripples', 'Volumetric smoke', 'Heat haze', 'God rays', 'Motion blur'];
-const FX_PRESET = { low: [1,0,0,0,0,0,0,0,0,0,0], high: [1,1,1,1,1,0,1,1,0,0,0], ultra: [1,1,1,1,1,1,1,1,1,1,1] };
+const FX_PRESET = { low: [1,0,0,0,0,0,0,0,0,0,0], high: [1,1,1,1,1,0,1,1,0,0,0], ultra: [1,1,1,1,1,1,1,1,1,1,0] };   // motion blur is off unless the player turns it on: it costs a whole extra pass
 const fx = FX_PRESET.high.map(Boolean);;if(BOOT.due())await BOOT.nap(45,'Finishing touches');
 let fxBroken = false;
 const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
@@ -5193,9 +5193,9 @@ const smokes = [[-66, -10.4], [-171, 655]].map(([x, z]) => {
 });;if(BOOT.due())await BOOT.nap();
 
 /* 9, 10, 11. screen-space pass: heat haze, god rays and per-object motion blur */
-const VEL_VS = `uniform mat4 prevModel; varying vec4 cur, old;
+const VEL_VS = `uniform mat4 prevModel, prevView; varying vec4 cur, old;
   void main(){ cur = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
-    old = projectionMatrix * viewMatrix * prevModel * vec4(position, 1.0); gl_Position = cur; }`;
+    old = projectionMatrix * prevView * prevModel * vec4(position, 1.0); gl_Position = cur; }`;
 const VEL_FS = `varying vec4 cur, old;
   void main(){ vec2 v = (cur.xy / cur.w - old.xy / old.w) * 0.5; gl_FragColor = vec4(clamp(v, -0.04, 0.04), gl_FragCoord.z, 1.0); }`;
 const POST_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
@@ -5237,7 +5237,7 @@ const sceneRT = new THREE.WebGLRenderTarget(4, 4);;if(BOOT.due())await BOOT.nap(
 sceneRT.texture.encoding = THREE.sRGBEncoding;
 sceneRT.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);;if(BOOT.due())await BOOT.nap();
 const velRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });;if(BOOT.due())await BOOT.nap();
-const velMat = new THREE.ShaderMaterial({ uniforms: { prevModel: { value: new THREE.Matrix4() } }, vertexShader: VEL_VS, fragmentShader: VEL_FS, side: THREE.DoubleSide });;if(BOOT.due())await BOOT.nap();
+const velMat = new THREE.ShaderMaterial({ uniforms: { prevModel: { value: new THREE.Matrix4() }, prevView: { value: new THREE.Matrix4() } }, vertexShader: VEL_VS, fragmentShader: VEL_FS, side: THREE.DoubleSide });;if(BOOT.due())await BOOT.nap();
 const postU = { tScene: { value: sceneRT.texture }, tDepth: { value: sceneRT.depthTexture }, tVel: { value: velRT.texture }, invVP: { value: new THREE.Matrix4() },
   camPos: { value: V(0, 0, 0) }, rayCol: { value: new THREE.Color() }, sunUV: { value: new THREE.Vector2() }, time: { value: 0 }, uHaze: { value: 0 }, uRays: { value: 0 }, uBlur: { value: 0 }, tBloom: { value: null }, uBloom: { value: 0 } };;if(BOOT.due())await BOOT.nap();
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);;if(BOOT.due())await BOOT.nap();
@@ -5359,6 +5359,7 @@ function fxRender(dt) {
     renderer.render(scene, camera);
     camera.layers.set(0); scene.overrideMaterial = null; renderer.shadowMap.autoUpdate = true;
   }
+  velMat.uniforms.prevView.value.copy(camera.matrixWorldInverse);   // what rides along with the camera stays sharp
   if (bloom) { BLOOM.run(sceneRT.texture, bufSize.x, bufSize.y, tod === 'night' ? 0.82 : 0.9); postU.tBloom.value = BLOOM.tex; } postU.uBloom.value = bloom ? (tod === 'night' ? 0.38 : 0.22) : 0;
   postU.time.value = elapsed; postU.uHaze.value = haze ? 1 : 0; postU.uBlur.value = blur ? 1 : 0;
   postU.camPos.value.copy(camera.position);
