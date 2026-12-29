@@ -42,6 +42,11 @@ body.riding #menuBtn,body.riding #wallet,body.riding #radioBox,body.riding #back
 .card{position:static;display:flex;flex-direction:column;gap:8px;width:min(310px,100%);max-height:100%;overflow:auto;padding:16px;text-align:center;background:rgba(15,23,42,.74)}
 .card .btn{font-size:14px;padding:11px}
 .card>*{flex:none}
+.info{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:17;padding:12px;background:rgba(2,6,23,.55)}
+.card.wide{width:min(560px,100%);text-align:left;background:rgba(11,18,32,.96)}.wide .btn{font-size:13px;padding:10px 12px;touch-action:manipulation}.wide .phead{align-items:center}
+#helpBody{display:flex;flex-direction:column;gap:7px}.hsec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:0 12px}.hsec summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;list-style:none}.hsec summary::-webkit-details-marker{display:none}.hsec summary::after{content:'▾';float:right;opacity:.6}.hsec[open] summary::after{content:'▴'}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;line-height:1.45;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}.hrow .btn{flex:none;padding:8px 10px;font-size:12px}
+#fbText{width:100%;resize:vertical;font:16px/1.4 system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;user-select:text;-webkit-user-select:text}
 #fxList .btn{font-size:11px;padding:8px 4px}
 #topBar{position:fixed;top:10px;left:10px;display:flex;gap:5px;z-index:7}
 #topBar .btn{position:static;font-size:11px;padding:6px 9px;white-space:nowrap}
@@ -141,6 +146,7 @@ select.btn{appearance:auto;touch-action:manipulation}select.btn option{color:#11
   <details><summary>✨ Graphics</summary><select class="btn tierSel" style="width:100%" aria-label="Graphics quality"><option value="auto">Auto</option><option value="low">Low</option><option value="high">Medium</option><option value="ultra">High</option></select><div class="tierGpu text-[11px] opacity-75" style="user-select:text"></div></details>
   <details><summary>🌗 Time of day</summary><div class="grid3" id="times"><button class="btn" data-t="day">Day</button><button class="btn" data-t="sunset">Sunset</button><button class="btn" data-t="night">Night</button></div></details>
   <details><summary>🔊 Sound and radio</summary><label class="text-[12px]" for="volRange">Volume</label><input type="range" id="volRange" min="0" max="100"><div class="grid2"><button class="btn" id="volBtn">🔊 Mute</button><button class="btn" id="hornBtn">📯 Horn</button><button class="btn" id="radioBtn2">📻 Radio on / off</button><button class="btn" id="nextBtn2">⏭ Next track</button></div><div class="text-[12px] opacity-80 mt-2" id="radioName"></div></details>
+  <div class="grid2"><button class="btn" id="helpBtn2">❓ Help</button><button class="btn" id="fbBtn2">💬 Feedback</button></div>
   <div class="grid2"><button class="btn" id="setBtn2">⚙️ More settings</button><button class="btn" id="mainBtn">🏠 Main menu</button></div>
 </div></div>
 <div class="glass hide" id="jobHud"><span id="jobText"></span><button class="btn" id="jobX" aria-label="Cancel job">✕</button></div>
@@ -157,8 +163,23 @@ select.btn{appearance:auto;touch-action:manipulation}select.btn option{color:#11
   <button class="btn on" id="soloBtn">▶ Play</button>
   <button class="btn" id="introBtn">🎬 City Tour</button>
   <button class="btn" id="setBtn">⚙️ Settings</button>
+  <div class="grid2"><button class="btn" id="helpBtn">❓ Help</button><button class="btn" id="fbBtn">💬 Feedback</button></div>
   <button class="btn" id="multiBtn">👥 Multiplayer (Coming Soon)</button>
   <div class="text-[10px] opacity-60">A game world with made-up shops and places. Not linked to any company or public body.</div>
+</div></div>
+<div id="helpPop" class="info hide" role="dialog" aria-label="Help"><div class="glass card wide">
+  <div class="phead"><div id="helpTitle" class="font-extrabold text-[16px]"></div><div class="row" style="flex-wrap:nowrap"><button class="btn" id="helpLang"></button><button class="btn" id="helpX" aria-label="Close">✕</button></div></div>
+  <div id="helpBody"></div>
+  <div class="grid2"><button class="btn" id="helpFb"></button><button class="btn on" id="helpDone"></button></div>
+</div></div>
+<div id="fbPop" class="info hide" role="dialog" aria-label="Feedback"><div class="glass card wide">
+  <div class="phead"><div id="fbTitle" class="font-extrabold text-[16px]"></div><button class="btn" id="fbX" aria-label="Close">✕</button></div>
+  <div class="row" id="fbKind"></div>
+  <div class="text-[12px] opacity-75" id="fbStarT"></div><div class="row" id="fbStars"></div>
+  <div class="text-[12px] opacity-75" id="fbWantT"></div><div class="row" id="fbWant"></div>
+  <textarea id="fbText" rows="4" maxlength="1500" aria-label="Your feedback"></textarea>
+  <div class="text-[11px] opacity-75" id="fbNote"></div>
+  <div class="grid2"><button class="btn" id="fbCopy"></button><button class="btn on" id="fbSend"></button></div>
 </div></div>
 <div id="setPop" class="hide"><div class="glass card">
   <div class="font-extrabold text-[16px]">⚙️ Settings</div>
@@ -224,6 +245,9 @@ const PORTAL = (() => {
 <script>
 'use strict';
 /* ================= start-up: picks a graphics tier, draws a drivable street at once, then the city is built in small slices ================= */
+/* while Help or Feedback is open, keys belong to it: typing a message must not drive the car */
+for (const n of ['keydown', 'keyup']) addEventListener(n, e => { if (!document.querySelector('.info:not(.hide)')) return; e.stopImmediatePropagation(); if (n === 'keydown' && e.key === 'Escape' && window.closeInfo) window.closeInfo(); }, true);
+const infoOpen = () => !!document.querySelector('.info:not(.hide)');
 const BOOT = (() => {
   const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } } };
   /* graphics tiers. shown to the player as low = Low, high = Medium, ultra = High */
@@ -4478,7 +4502,7 @@ const POI = [ // name, icon, x, z, about, importance (1 = always shown), quick j
   ['Dumroo Rd Welcome Wall', '🗿', AX - 10, 1572, 'Welcome to Heera, the shiniest city.', 1],
   ['Heera International Airport', '🛬', AX, 1960, 'Marble arrival hall, boutique and car park.', 1, 'terminal'],
   ['Airport Runway', '🛫', AX, 2205, 'Runway 04 / 22, with airliners taking off.', 1, 'runway'],
-  ['Railway underpass', '🛤️', 101, 150, 'Lit underpass on Lambi Gali Rd.', 3]
+  ['Railway underpass', '🛤️', 101, 150, 'Lit underpass on Lambi Gali Rd.', 3],
   ['Cable-Stayed Bridge', '🌁', -985, 1340, 'Twenty golden stays over the Tapli, from Athanu to Adrak.', 1], ['Dadaji Bridge', '🌁', -560, 1240, 'Four lanes over the Tapli river.', 2], ['Besan', '🏙️', -470, 1840, 'Apartments, cafes and malls around VVIP Road.', 2],
   ['Dumroo Beach', '🏖️', -2412, 1640, 'Sand, surf, bhajiya stalls and the Arabian Sea.', 1, 'beach'], ['SR Heera Mall', '🛍️', -690, 1636, 'Walk in: three shopping floors, food court, FILMY and basement parking. Hisab Bhawan is opposite.', 1, 'vr'], ['Mor Mahal', '🏢', -1345, 1660, "Curved glass tower with Rani's studio, just after the NH 53 flyover.", 1, 'montessa'], ['City Minus Multiplex', '🎬', -1150, 1660, 'Cinema with the pink fountain, beside the painted city flyover.', 1],
   ['Moongdal Bridge', '🌁', -1240, 1355, 'NH 53 flyover and bridge towards Hajiri.', 1], ['Shanti Bridge', '🌁', -552, 970, 'Popcorn Pool.', 1], ['Gulmohar Bridge', '🌁', -600, 150, 'Old city to Rangila.', 1], ['Causeway', '🌁', -640, -400, 'The low crossing between Kakdigam and Rangila.', 2], ['Amrood Bridge', '🌁', 170, -790, 'Road bridge at Udaan, beside the railway bridge.', 1],
@@ -5036,6 +5060,59 @@ const metresAway = (x, z) => Math.hypot(x - camera.position.x, z - camera.positi
 function updateCityBus() {
   if (trip.bus && !ride && ticks % 40 === 0 && mode === 'walk') { const o = trip.bus.legs[trip.bus.i].from; if (Math.hypot(walk.x - o.sh.x, walk.z - o.sh.z) < 40) { trip.bus.wait = trip.bus.leg === o ? trip.bus.wait + 1 : 0; trip.bus.leg = o; callBus(o, trip.bus.wait > 40); } }
   if (walker.y < 3 || mode !== 'walk') for (const b of BSHELTER) if (metresAway(b.x, b.z) < 95) { const n = 1 + Math.floor(sd(b.p.i * 5 + b.x) * 3); for (let k = 0; k < n; k++) { const u = -1.9 + k * 1.15, w = 0.35; putPerson(Math.floor(sd(b.x + k * 7) * 8), b.x + b.hx * u - b.hz * w, 0.17, b.z + b.hz * u + b.hx * w, b.yaw + (sd(k + b.z) - 0.5) * 0.8, 0, 0, k === 1 ? 2 : 0, sd(b.z + k)); } }
+}
+/* ================= Help and Feedback: both open from the main menu and from the ☰ menu; the game waits while they are open ================= */
+const HELP = [ // section: [icon, English, Hindi, rows [English, Hindi, place to show on the map]]
+  ['🚀', 'Start here', 'शुरुआत', [
+    ['Press ▶ Play. A first bike-taxi job starts by itself: follow the purple line.', '▶ Play दबाओ। पहला bike taxi का काम अपने आप शुरू होता है: बैंगनी लाइन के पीछे चलो।'],
+    ['Do jobs to earn ₹. Spend it on tickets, fuel, vehicles and your house.', 'काम करके ₹ कमाओ। उससे ticket, पेट्रोल, गाड़ियाँ और घर की चीज़ें लो।'],
+    ['When something can be used, a button with [E] appears. Press E or tap the button.', 'जहाँ कुछ इस्तेमाल हो सकता है, वहाँ [E] वाला बटन दिखता है। E दबाओ या बटन छुओ।'],
+    ['Money and vehicles are saved in this browser by themselves.', 'पैसे और गाड़ियाँ इसी browser में अपने आप save होती हैं।']]],
+  ['🎮', 'Controls: computer', 'कंट्रोल: कंप्यूटर', [
+    ['W A S D or arrow keys: walk and drive', 'W A S D या arrow keys: चलना और गाड़ी चलाना'], ['F: get in or out of a vehicle', 'F: गाड़ी में बैठना या उतरना'], ['E: use what is near you (ticket, bus, home, petrol)', 'E: पास की चीज़ इस्तेमाल करना (ticket, बस, घर, पेट्रोल)'], ['M: city map · J: jobs and garage', 'M: शहर का map · J: काम और garage'],
+    ['V: 1st or 3rd person · Q and C, or drag: look around', 'V: 1st या 3rd person · Q और C, या drag: इधर-उधर देखना'], ['Shift: run · H: horn · R: reverse boost', 'Shift: दौड़ना · H: horn · R: तेज़ reverse'], ['G: full screen · Esc: main menu', 'G: पूरी screen · Esc: main menu']]],
+  ['📱', 'Controls: phone', 'कंट्रोल: फ़ोन', [
+    ['Driving: ◀ ▶ to steer, GAS, BRAKE and REV+ on the right', 'गाड़ी: ◀ ▶ से मोड़ो, दाईं तरफ़ GAS, BRAKE और REV+'], ['Walking: arrow buttons on the left, RUN on the right', 'पैदल: बाईं तरफ़ तीर वाले बटन, दाईं तरफ़ RUN'], ['Drag the screen to look around', 'Screen पर उँगली खींचकर इधर-उधर देखो'], ['Tap the small round map to open the big one', 'छोटे गोल map को छूकर बड़ा map खोलो']]],
+  ['💼', 'Jobs and garage', 'काम और garage', [
+    ['☰ Menu → Jobs & garage: bike taxi, food delivery or cab', '☰ Menu → Jobs & garage: bike taxi, खाना पहुँचाना या cab'], ['Stop next to the pick-up, then at the drop. A quick ride earns a tip.', 'पहले pick-up पर रुको, फिर drop पर। जल्दी पहुँचाओ तो tip मिलती है।'], ['Buy scooters, bikes and cars there, then press "Bring it here"', 'वहीं से scooter, bike और car खरीदो, फिर "Bring it here" दबाओ'], ['Fuel low? Stop at an HP petrol pump and press E', 'पेट्रोल कम है? HP पंप पर रुको और E दबाओ']]],
+  ['🚌', 'City bus', 'सिटी बस', [
+    ['Walk to a blue and orange bus stop and press E', 'नीले-नारंगी bus stop पर पैदल जाओ और E दबाओ'], ['Choose a place and pay ₹10 to ₹30', 'जगह चुनो और ₹10 से ₹30 किराया दो'], ['When the bus stops, press E again to get on', 'बस रुके तो चढ़ने के लिए फिर E दबाओ'], ['View changes the camera, Next stop gets you off early, Skip takes you straight there', 'View से camera बदलता है, Next stop से पहले उतरो, Skip से सीधे पहुँचो'], ['Map → City bus shows every line and stop', 'Map → City bus में सारी लाइनें और stop दिखते हैं']]],
+  ['🚇', 'Metro, train and flight', 'Metro, train और flight', [
+    ['Metro: buy a ticket at the booth below the station, climb to the platform, press E', 'Metro: station के नीचे वाले booth से ticket लो, ऊपर platform पर जाओ, E दबाओ', 'Athanu Gate Metro'], ['Train: buy a ticket in the Heera station hall, go up to a platform, press E. Goes to Singpur, Vadapur and Dhoklabad', 'Train: Heera station के hall से ticket लो, platform पर जाओ, E दबाओ। Singpur, Vadapur और Dhoklabad जाती है', 'Heera Railway Station'], ['Flight: buy a ticket at the airport counter and walk through to the gate', 'Flight: airport के counter से ticket लो और अंदर gate तक जाओ', 'Heera International Airport']]],
+  ['🗺', 'Places to visit', 'घूमने की जगहें', [
+    ['SR Heera Mall: shops, food court, FILMY cinema, basement parking and 10 hidden Chhota Wheels cars', 'SR Heera Mall: दुकानें, food court, FILMY सिनेमा, basement parking और 10 छुपी Chhota Wheels गाड़ियाँ', 'SR Heera Mall'], ['Dumroo Beach: sand, sea and bhajiya stalls', 'Dumroo Beach: रेत, समुद्र और भजिया की दुकानें', 'Dumroo Beach'], ['Mor Mahal: the curved glass tower', 'Mor Mahal: गोल काँच वाली building', 'Mor Mahal'], ['Cable-Stayed Bridge over the Tapli river', 'Tapli नदी पर तारों वाला पुल', 'Cable-Stayed Bridge'], ['My House: sleep, save and upgrade', 'My House: सोओ, save करो और घर सजाओ', 'My House'], ['On the map, tap a place, then set a route or teleport for a few ₹', 'Map पर जगह छुओ, फिर रास्ता लगाओ या थोड़े ₹ में teleport करो']]],
+  ['🛠', 'If something is wrong', 'कुछ गड़बड़ हो तो', [
+    ['Slow game: ☰ Menu → Graphics → Low', 'गेम धीमा है: ☰ Menu → Graphics → Low'], ['Car stuck: press R or REV+, or bring another one from the garage', 'गाड़ी फँस गई: R या REV+ दबाओ, या garage से दूसरी मँगाओ'], ['No sound: ☰ Menu → Sound and radio', 'आवाज़ नहीं आ रही: ☰ Menu → Sound and radio'], ['Old version showing: refresh the page once', 'पुराना गेम दिख रहा है: page एक बार refresh करो']]]
+];
+const FB_URL = 'https://github.com/Sanjojoseph2919/surat-3d-web/issues/new', FB_IDEAS = ['🚗 New vehicles', '🏙 New places', '📖 Story missions', '👥 Multiplayer', '👮 Police and traffic', '🌧 Weather', '🎨 Better graphics', '⚡ Faster game'];
+{
+  const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text !== undefined) e.textContent = text; return e; }; let hi = BOOT.store.get('nh48-lang') ? BOOT.store.get('nh48-lang') === 'hi' : /^(hi|gu|mr)/i.test(navigator.language || ''), openAt = 0;
+  const open = id => { closePanels(); closePanel(); for (const k in keys) keys[k] = false; $(id).classList.remove('hide'); $(id).firstElementChild.scrollTop = 0; }, close = () => { for (const id of ['helpPop', 'fbPop']) $(id).classList.add('hide'); if (document.activeElement) document.activeElement.blur(); };
+  window.closeInfo = close;
+  const showOnMap = name => { const p = POI.find(q => q.name === name); if (!p) return; close(); $('setPop').classList.add('hide'); if (menuOpen) soloPlay(); openMap(); WM.k = Math.max(WM.k, 0.6); WM.x = p.x; WM.z = p.z; clampMap(); showPlace(p); };
+  const drawHelp = () => {
+    $('helpTitle').textContent = hi ? '❓ मदद: क्या-क्या कर सकते हैं' : '❓ Help: what you can do'; $('helpLang').textContent = hi ? 'English' : 'हिंदी'; $('helpDone').textContent = hi ? 'ठीक है' : 'Done'; $('helpFb').textContent = hi ? '💬 Feedback दो' : '💬 Give feedback';
+    const box = $('helpBody'); box.textContent = '';
+    HELP.forEach(([icon, en, hn, rows], i) => { const d = el('details', 'hsec'); d.open = i === openAt; const s = el('summary', '', icon + ' ' + (hi ? hn : en)); s.onclick = e => { e.preventDefault(); openAt = d.open ? -1 : i; box.querySelectorAll('details').forEach((o, k) => o.open = k === openAt); }; d.append(s); for (const [a, b, place] of rows) { const r = el('div', 'hrow'); r.append(el('span', '', hi ? b : a)); if (place) { const m = el('button', 'btn', hi ? '🗺 Map पर' : '🗺 Show'); m.onclick = () => showOnMap(place); r.append(m); } d.append(r); } box.append(d); });
+  };
+  $('helpLang').onclick = () => { hi = !hi; BOOT.store.set('nh48-lang', hi ? 'hi' : 'en'); drawHelp(); };
+  for (const id of ['helpBtn', 'helpBtn2']) $(id).onclick = () => { $(id).blur(); drawHelp(); open('helpPop'); };
+  $('helpDone').onclick = $('helpX').onclick = $('fbX').onclick = close;
+  /* feedback: nothing is sent by itself. The player sees the whole text and posts it himself */
+  let kind = 'Idea', stars = 0; const picked = new Set(), txt = $('fbText');
+  const T = () => hi ? { h: '💬 Feedback: गेम में क्या चाहिए?', k: ['💡 नया idea', '🐞 गड़बड़', '❤️ पसंद आया'], s: 'गेम कैसा लगा?', w: 'क्या-क्या डालें? (जितने चाहो चुनो)', p: 'यहाँ लिखो: क्या डालें, क्या ठीक करें?', send: 'भेजो ↗', copy: '📋 Copy', n: 'भेजने पर GitHub का page खुलेगा। वहाँ free account से Submit दबाओ। आपका message सबको दिखेगा, इसलिए फ़ोन नंबर या पता मत लिखना।', no: 'पहले कुछ लिखो या चुनो', ok: 'Page खुल गया: वहाँ Submit दबाओ', bad: 'Page नहीं खुला। Copy दबाकर text ले लो', cp: '📋 Copy हो गया' }
+    : { h: '💬 Feedback: what should we add?', k: ['💡 New idea', '🐞 Problem', '❤️ I like it'], s: 'How is the game?', w: 'What should come next? (choose any)', p: 'Write here: what should we add or fix?', send: 'Send ↗', copy: '📋 Copy', n: 'Send opens a GitHub page. Press Submit there with a free account. Everyone can read your message, so leave out phone numbers and addresses.', no: 'Write or choose something first', ok: 'The page is open: press Submit there', bad: 'The page did not open. Use Copy to keep your text', cp: '📋 Copied' };
+  const drawFb = () => {
+    const t = T(); $('fbTitle').textContent = t.h; $('fbStarT').textContent = t.s; $('fbWantT').textContent = t.w; txt.placeholder = t.p; $('fbSend').textContent = t.send; $('fbCopy').textContent = t.copy; $('fbNote').textContent = t.n;
+    const put = (id, list, on, fn) => { $(id).textContent = ''; list.forEach((n, i) => { const b = el('button', 'btn' + (on(i) ? ' on' : ''), n); b.setAttribute('aria-pressed', on(i)); b.onclick = () => { fn(i); drawFb(); }; $(id).append(b); }); }, K = ['Idea', 'Problem', 'Liked'];
+    put('fbKind', t.k, i => K[i] === kind, i => kind = K[i]); put('fbStars', ['1', '2', '3', '4', '5'].map(n => n + ' ★'), i => i + 1 === stars, i => stars = stars === i + 1 ? 0 : i + 1); put('fbWant', FB_IDEAS, i => picked.has(i), i => picked.has(i) ? picked.delete(i) : picked.add(i));
+  };
+  const text = () => [txt.value.trim(), picked.size ? 'Wants: ' + [...picked].map(i => FB_IDEAS[i].replace(/^\S+ /, '')).join(', ') : '', stars ? 'Rating: ' + stars + ' / 5' : '', 'Game: web, graphics ' + ({ low: 'Low', high: 'Medium', ultra: 'High' }[quality] || quality) + ', ' + (BOOT.mobile ? 'phone' : 'computer')].filter(Boolean).join('\n\n'), ready = () => { if (txt.value.trim() || picked.size || stars) return true; toast(T().no); return false; };
+  txt.value = BOOT.store.get('nh48-fb') || ''; txt.oninput = () => BOOT.store.set('nh48-fb', txt.value);
+  for (const id of ['fbBtn', 'fbBtn2', 'helpFb']) $(id).onclick = () => { $(id).blur(); close(); drawFb(); open('fbPop'); };
+  $('fbSend').onclick = () => { if (!ready()) return; const first = txt.value.trim().split('\n')[0].slice(0, 60) || [...picked].map(i => FB_IDEAS[i].replace(/^\S+ /, '')).join(', ').slice(0, 60) || stars + ' stars', a = el('a', ''); a.href = FB_URL + '?title=' + encodeURIComponent('[' + kind + '] ' + first) + '&body=' + encodeURIComponent(text()); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); toast(T().ok); };
+  $('fbCopy').onclick = async () => { if (!ready()) return; try { await navigator.clipboard.writeText('[' + kind + '] ' + text()); toast(T().cp); } catch (e) { const v = txt.value; txt.value = '[' + kind + '] ' + text(); txt.focus(); txt.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) { /* blocked */ } txt.value = v; toast(ok ? T().cp : T().bad); } };
+  if (/^(poki|crazygames)$/.test(PORTAL.site)) for (const id of ['fbBtn', 'fbBtn2', 'helpFb']) $(id).classList.add('hide');       // these sites do not allow links to other sites
 }
 /* --- what [E] does here --- */
 function actionHere() {
@@ -5840,7 +5917,7 @@ const flagBase = flagGeo.attributes.position.array.slice();;if(BOOT.due())await 
 let last = 0, elapsed = 0, ticks = 0, evenDt = 0.016;
 function frame(now) {
   requestAnimationFrame(frame); gauge(now); if (ticks % 20 === 0) ASSETS.update();
-  /* evened out, so one late frame is not seen as a jerk */ const step = Math.min(0.05, (now - last) / 1000 || 0.016); evenDt += (step - evenDt) * 0.3; const dt = PORTAL.ad || (menuOpen && started && !intro) ? 1e-5 : evenDt; last = now; elapsed += dt;
+  /* evened out, so one late frame is not seen as a jerk */ const step = Math.min(0.05, (now - last) / 1000 || 0.016); evenDt += (step - evenDt) * 0.3; const dt = PORTAL.ad || (menuOpen && started && !intro) || infoOpen() ? 1e-5 : evenDt; last = now; elapsed += dt;
   if (ticks) peopleBegin();
   updateMovers(dt); updatePlane(dt); updateGame(dt);
   updateTrains(dt); updateBullet(dt); updateCity5(dt);
