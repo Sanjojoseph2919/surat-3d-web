@@ -30,7 +30,7 @@ Phones and tablets get on-screen buttons.
 
 ## Graphics
 
-The game picks a tier from the graphics card. Change it under **Settings**: Ultra-Lite (no graphics card, phones), Balanced (4 GB graphics card) or Ultra (strong graphics card).
+**Auto** starts from the device and network speed, then follows the measured frame rate: smooth means a sharper picture and later the next quality, slow means the other way round. **Low**, **Medium** and **High** can also be chosen under **Settings**.
 
 ## Folders
 

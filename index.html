@@ -138,7 +138,7 @@ select.btn{appearance:auto;touch-action:manipulation}select.btn option{color:#11
   <details><summary>⚡ Teleport</summary><div class="text-[11px] opacity-75 mb-2" id="tpNote"></div><div class="grid2"><button class="btn" data-go="hall">🎟 Ticket hall</button><button class="btn" data-go="1">Platform 1</button><button class="btn" data-go="2">Platform 2</button><button class="btn" data-go="3">Platform 3</button><button class="btn" data-go="4">Platform 4</button><button class="btn" data-go="5">Platform 5</button><button class="btn" data-go="6">Platform 6</button><button class="btn" data-go="fob">Foot bridge</button><button class="btn" data-go="exit">🚉 Station Circle</button><button class="btn" data-go="busstand">🚌 GSRTC Bus Stand</button><button class="btn" data-go="terminal">✈️ Airport Terminal</button><button class="btn" data-go="runway">🛫 Runway</button><button class="btn" data-go="vr">🛍️ SR Mall</button><button class="btn" data-go="inox">🎬 FILMY</button><button class="btn" data-go="basement">🅿️ Mall parking</button><button class="btn" data-go="montessa">🏢 Mor Mahal</button><button class="btn" data-go="beach">🏖️ Dumroo Beach</button><button class="btn" data-go="udhana">🚏 Udhaar Darwaja</button><button class="btn" data-go="home">🏠 My House</button></div></details>
   <details><summary>🎥 Views and tour</summary><div class="grid2" id="modes"><button class="btn" id="viewBtn">👁 1st / 3rd person</button><button class="btn" data-m="orbit">🛰 Orbit</button><button class="btn" data-m="top">⬇️ Top</button><button class="btn" data-m="bus">🚌 Bus station</button><button class="btn" data-m="tour">🎬 Tour</button></div></details>
   <details id="colorBtn"><summary>🎨 Vehicle colour</summary><div class="row" id="colorPanel"></div></details>
-  <details><summary>✨ Graphics</summary><select class="btn tierSel" style="width:100%" aria-label="Graphics tier"><option value="auto">Automatic</option><option value="low">Ultra-Lite: no graphics card, phones</option><option value="high">Balanced: 4 GB graphics card</option><option value="ultra">Ultra: strong graphics card</option></select><div class="tierGpu text-[11px] opacity-75" style="user-select:text"></div></details>
+  <details><summary>✨ Graphics</summary><select class="btn tierSel" style="width:100%" aria-label="Graphics quality"><option value="auto">Auto</option><option value="low">Low</option><option value="high">Medium</option><option value="ultra">High</option></select><div class="tierGpu text-[11px] opacity-75" style="user-select:text"></div></details>
   <details><summary>🌗 Time of day</summary><div class="grid3" id="times"><button class="btn" data-t="day">Day</button><button class="btn" data-t="sunset">Sunset</button><button class="btn" data-t="night">Night</button></div></details>
   <details><summary>🔊 Sound and radio</summary><label class="text-[12px]" for="volRange">Volume</label><input type="range" id="volRange" min="0" max="100"><div class="grid2"><button class="btn" id="volBtn">🔊 Mute</button><button class="btn" id="hornBtn">📯 Horn</button><button class="btn" id="radioBtn2">📻 Radio on / off</button><button class="btn" id="nextBtn2">⏭ Next track</button></div><div class="text-[12px] opacity-80 mt-2" id="radioName"></div></details>
   <div class="grid2"><button class="btn" id="setBtn2">⚙️ More settings</button><button class="btn" id="mainBtn">🏠 Main menu</button></div>
@@ -163,7 +163,7 @@ select.btn{appearance:auto;touch-action:manipulation}select.btn option{color:#11
 <div id="setPop" class="hide"><div class="glass card">
   <div class="font-extrabold text-[16px]">⚙️ Settings</div>
   <div class="text-[11px] opacity-75">Graphics quality</div>
-  <select class="btn tierSel" style="width:100%" aria-label="Graphics tier"><option value="auto">Automatic</option><option value="low">Ultra-Lite: no graphics card, phones</option><option value="high">Balanced: 4 GB graphics card</option><option value="ultra">Ultra: strong graphics card</option></select><div class="tierGpu text-[11px] opacity-75" style="user-select:text"></div>
+  <select class="btn tierSel" style="width:100%" aria-label="Graphics quality"><option value="auto">Auto</option><option value="low">Low</option><option value="high">Medium</option><option value="ultra">High</option></select><div class="tierGpu text-[11px] opacity-75" style="user-select:text"></div>
   <div class="text-[11px] opacity-75">Time of day</div>
   <div class="row justify-center"><button class="btn" data-st="day">Day</button><button class="btn" data-st="sunset">Evening</button><button class="btn" data-st="night">Night</button></div>
   <div class="text-[11px] opacity-75">Automatic day and night</div>
@@ -226,11 +226,11 @@ const PORTAL = (() => {
 /* ================= start-up: picks a graphics tier, draws a drivable street at once, then the city is built in small slices ================= */
 const BOOT = (() => {
   const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } } };
-  /* graphics tiers. low = Ultra-Lite, high = Balanced, ultra = Ultra */
+  /* graphics tiers. shown to the player as low = Low, high = Medium, ultra = High */
   const TIERS = {
-    low:   { label: 'Ultra-Lite', aa: false, power: 'low-power', pr: 1, shadow: 0, fog: 0.25, exp: true, lambert: true, points: false },
-    high:  { label: 'Balanced', aa: true, power: 'high-performance', pr: 1.25, shadow: 1024, fog: 0.62, exp: false, lambert: false, points: true },
-    ultra: { label: 'Ultra', aa: true, power: 'high-performance', pr: 2, shadow: 2048, fog: 1, exp: false, lambert: false, points: true }
+    low:   { label: 'Low', aa: false, power: 'low-power', pr: 1, shadow: 0, fog: 0.25, exp: true, lambert: true, points: false },
+    high:  { label: 'Medium', aa: true, power: 'high-performance', pr: 1.25, shadow: 1024, fog: 0.62, exp: false, lambert: false, points: true },
+    ultra: { label: 'High', aa: true, power: 'high-performance', pr: 2, shadow: 2048, fog: 1, exp: false, lambert: false, points: true }
   };
   /* graphics card name -> tier. Unknown names start in the middle and the frame-time check decides. */
   function rate(name, mobile) {
@@ -244,10 +244,15 @@ const BOOT = (() => {
   const probe = document.createElement('canvas'); let gl = null, gpu = '';
   try { gl = probe.getContext('webgl2', { powerPreference: 'high-performance' }) || probe.getContext('webgl', { powerPreference: 'high-performance' }); if (gl) { const x = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); const l = gl.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } } catch (e) { /* handled below */ }
   const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /macintosh/i.test(navigator.userAgent));
+  /* the network: what the browser reports, or (iPhones report nothing) how fast this page itself came in. A slow one starts on Low, so the first picture comes soonest */
+  const net = (() => { const c = navigator.connection || {}; let mbps = c.downlink || 0; try { const e = performance.getEntriesByType('navigation')[0], ms = e.responseEnd - e.responseStart; if (e.transferSize > 2e5 && ms > 20) mbps = e.transferSize * 8 / ms / 1000; } catch (e) { /* not known */ } return { mbps, saver: !!c.saveData, slow: !!c.saveData || /2g|3g/.test(c.effectiveType || '') || (mbps > 0 && mbps < 2) }; })();
+  const weak = (navigator.deviceMemory || 8) <= 3 || (!mobile && (navigator.hardwareConcurrency || 8) <= 2);   // iPhones hide their real number of cores
+  /* a step up that ended in a crash or reload is not tried again */
+  const tried = store.get('surat-try'); if (tried) { store.set('surat-fail', (store.get('surat-fail') || '') + ' ' + tried); store.set('surat-try', ''); store.set('surat-learned', ''); }
   const choice = { low: 1, high: 1, ultra: 1 }[store.get('surat-tier')] ? store.get('surat-tier') : 'auto', learned = (store.get('surat-learned') || '').split('|');
-  const auto = learned[0] === gpu && TIERS[learned[1]] ? learned[1] : rate(gpu, mobile), tier = choice === 'auto' ? auto : choice, T = TIERS[tier];
+  const auto = learned[0] === gpu && TIERS[learned[1]] ? learned[1] : net.slow || weak ? 'low' : rate(gpu, mobile), tier = choice === 'auto' ? auto : choice, T = TIERS[tier];
   const gpuName = () => { const m = /ANGLE \([^,]*, ?([^,]*?)( Direct3D| \(0x|, | OpenGL|\))/.exec(gpu); return (m ? m[1] : gpu || 'unknown').replace(/\(TM\)|\(R\)/gi, '').trim(); };
-  const B = { TIERS, rate, tier, choice, gpu, gpuName: gpuName(), mobile, store, ready: false, driven: false, first: 0, aa: T.aa, car: { x: -62, z: -6.2, a: Math.PI / 2, v: 0 }, warn: [] };
+  const B = { TIERS, rate, net, weak, sharp: choice === 'auto' && learned[0] === gpu && learned[1] === tier ? +learned[2] || 0 : 0, tier, choice, gpu, gpuName: gpuName(), mobile, store, ready: false, driven: false, first: 0, aa: T.aa, car: { x: -62, z: -6.2, a: Math.PI / 2, v: 0 }, warn: [] };
   const say = (t, sub) => { $('bootText').textContent = t; if (sub !== undefined) $('bootSub').textContent = sub; };
   let renderer = null;
   try { renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: T.aa, powerPreference: T.power }); }
@@ -464,7 +469,7 @@ const footprints = []; // building footprints, checked against roads
 
 const injected = [];
 /* ================= graphics tiers at run time ================= */
-/* Ultra-Lite swaps every physically based material for a plain one that costs a fraction as much per pixel */
+/* Low swaps every physically based material for a plain one that costs a fraction as much per pixel */
 const liteMats = new Map(), LITE = { on: BOOT.TIERS[BOOT.tier].lambert };;if(BOOT.due())await BOOT.nap();
 function liteOf(m) {
   if (!/^Mesh(Standard|Physical|Phong)Material$/.test(m.type)) return m; let q = liteMats.get(m); if (q) return q;
@@ -505,7 +510,7 @@ const ASSETS = (() => {
   A.show = a => { const st = A.stand[a.hides]; if (st) for (const q of st) scene.remove(q); A.root.add(a.object); };
   A.settle = () => { for (const a of LIST) if (a.object) A.show(a); };          // assets that arrived while the city was still being built
   A.standIn = (k, l) => { A.stand[k] = l; for (const o of l) o.userData.dynamic = true; };
-  /* called a few times a second: one download at a time on Ultra-Lite, three otherwise */
+  /* called a few times a second: one download at a time on Low, three otherwise */
   A.update = () => {
     const p = camera.position; for (const a of LIST) if (a.object) a.object.visible = a.centre.distanceTo(p) - a.radius < scene.fog.far + 20;
     if (A.busy >= (tierNow() === 'low' ? 1 : 3)) return; let best = null, bs = 1e18;
@@ -5402,22 +5407,36 @@ function applyTier(k) {
   for (const l of [...hallLights, ...nightLights, ...headlights]) l.visible = T.points;
   sky.material = lite ? skyLite : skyMat;
   scene.traverse(o => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; });
-  if (!first && BOOT.aa !== T.aa) toast('🔄 Reload the page to ' + (T.aa ? 'smooth the edges' : 'free the last bit of graphics memory'));
+  if (!first && BOOT.aa !== T.aa && GAUGE.mode !== 'auto') toast('🔄 Reload the page to ' + (T.aa ? 'smooth the edges' : 'free the last bit of graphics memory'));
 }
 const skyLite = new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: 'uniform vec3 top,bottom,sunDir,sunCol; varying vec3 c; void main(){ vec3 v=normalize(position); c=mix(bottom,top,pow(max(v.y,0.0),0.55))+sunCol*pow(max(dot(v,sunDir),0.0),12.0)*0.25; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'varying vec3 c; void main(){ gl_FragColor=vec4(c,1.0); }' });;if(BOOT.due())await BOOT.nap();
-/* frame-time check: in Automatic, step down when the real frame rate is poor, and remember it for this graphics card */
-const GAUGE = { mode: BOOT.choice, n: 0, t: 0, bad: 0, scale: 1 };
+/* Auto: measures the real frame rate every 3 seconds. Smooth: first a sharper picture, then the next quality. Not smooth: the other way round.
+   It remembers the result for this device, and never climbs back to a quality that was too slow. */
+const GAUGE = { mode: BOOT.choice, n: 0, t: 0, bad: 0, good: 0, scale: 0, top: 9 }, LADDER = ['low', 'high', 'ultra'];
+const sharpest = k => Math.min(devicePixelRatio, k === 'ultra' ? 2 : BOOT.mobile ? (k === 'high' ? 1.75 : 1.5) : k === 'high' ? 1.5 : 1.25);
+const tierFailed = k => (BOOT.store.get('surat-fail') || '').includes(k);
+function setSharp(v) { GAUGE.scale = v; renderer.setPixelRatio(v); renderer.setSize(innerWidth, innerHeight); }
+function learn() { if (GAUGE.mode === 'auto') BOOT.store.set('surat-learned', [BOOT.gpu, quality, GAUGE.scale.toFixed(2)].join('|')); }
+function autoTier(k, why) { GAUGE.bad = GAUGE.good = 0; GAUGE.top = 9; GAUGE.wait = 2; setQuality(k); GAUGE.scale = Math.min(devicePixelRatio, QUALITY[k].pr); showTier(); learn(); toast('⚡ Auto: ' + BOOT.TIERS[k].label + ' graphics' + why); }
 function gauge(now) {
   if (document.hidden || menuOpen || WM.open || GAUGE.prev === undefined || now - GAUGE.prev > 400) { GAUGE.prev = now; GAUGE.n = GAUGE.t = 0; return; }
   GAUGE.t += now - GAUGE.prev; GAUGE.n++; GAUGE.prev = now; if (GAUGE.t < 3000) return; const fps = GAUGE.n * 1000 / GAUGE.t; GAUGE.n = GAUGE.t = 0; GAUGE.fps = fps;
-  const need = quality === 'ultra' ? 45 : quality === 'high' ? 32 : 28; GAUGE.bad = fps < need ? GAUGE.bad + 1 : 0;
-  if (quality === 'low') { const s = GAUGE.bad >= 2 ? Math.max(0.6, GAUGE.scale - 0.15) : fps > 55 && GAUGE.scale < 1 ? Math.min(1, GAUGE.scale + 0.05) : GAUGE.scale; if (s !== GAUGE.scale) { GAUGE.scale = s; GAUGE.bad = 0; renderer.setPixelRatio(s); renderer.setSize(innerWidth, innerHeight); } return; }
-  if (GAUGE.mode !== 'auto' || GAUGE.bad < 2) return; GAUGE.bad = 0; const k = quality === 'ultra' ? 'high' : 'low'; BOOT.store.set('surat-learned', BOOT.gpu + '|' + k); setQuality(k); showTier(); toast('⚡ Switched to ' + BOOT.TIERS[k].label + ' for a smoother ride');
+  if (!GAUGE.scale) GAUGE.scale = renderer.getPixelRatio(); if (BOOT.sharp) { setSharp(Math.min(sharpest(quality), BOOT.sharp)); BOOT.sharp = 0; return; } if (GAUGE.wait > 0) { GAUGE.wait--; return; }   // let a change settle first
+  if (GAUGE.trying && ++GAUGE.trying > 6) { GAUGE.trying = 0; BOOT.store.set('surat-try', ''); }
+  const need = quality === 'ultra' ? 45 : quality === 'high' ? 32 : 28, floor = quality === 'low' ? 0.6 : 1; GAUGE.bad = fps < need ? GAUGE.bad + 1 : 0; GAUGE.good = fps > 55 ? GAUGE.good + 1 : 0;
+  if (GAUGE.bad >= 2) {
+    GAUGE.bad = 0; if (GAUGE.scale > floor + 0.01) { setSharp(quality === 'low' ? Math.max(floor, GAUGE.scale - 0.2) : floor); GAUGE.top = GAUGE.scale; learn(); return; }
+    if (GAUGE.mode !== 'auto' || quality === 'low') return; BOOT.store.set('surat-fail', (BOOT.store.get('surat-fail') || '') + ' ' + quality); GAUGE.trying = 0; BOOT.store.set('surat-try', ''); autoTier(LADDER[LADDER.indexOf(quality) - 1], ' for a smoother ride'); return;
+  }
+  if (GAUGE.mode !== 'auto' || !GAUGE.good) return; if (GAUGE.top < 9 && GAUGE.good > 9) { GAUGE.top += 0.2; GAUGE.good = 1; } const max = Math.min(sharpest(quality), GAUGE.top);
+  if (GAUGE.scale < max - 0.01) { setSharp(Math.min(max, GAUGE.scale + 0.25)); learn(); return; }
+  const up = LADDER[LADDER.indexOf(quality) + 1], v = vehicles[mode]; if (GAUGE.good < 3 || !up || (up === 'ultra' && BOOT.mobile) || BOOT.weak || BOOT.net.saver || tierFailed(up) || (v && Math.abs(v.v) > 3) || ride) return;
+  BOOT.store.set('surat-try', up); GAUGE.trying = 1; autoTier(up, ', your device can do more');
 }
-function chooseTier(v) { GAUGE.mode = v; GAUGE.bad = 0; GAUGE.scale = 1; BOOT.store.set('surat-tier', v); if (v === 'auto') BOOT.store.set('surat-learned', ''); setQuality(v === 'auto' ? BOOT.rate(BOOT.gpu, BOOT.mobile) : v); showTier(); }
-function showTier() { document.querySelectorAll('.tierSel').forEach(s => { s.value = GAUGE.mode; s.options[0].textContent = 'Automatic (' + BOOT.TIERS[quality].label + ')'; }); document.querySelectorAll('.tierGpu').forEach(e => e.textContent = 'Graphics card in use: ' + BOOT.gpuName + (/intel|radeon\s*(graphics|vega)|uhd|iris/i.test(BOOT.gpuName) && !/arc|rx/i.test(BOOT.gpuName) ? '. If this laptop also has a separate graphics card, set your browser to High performance in Windows Graphics settings.' : '')); }
+function chooseTier(v) { Object.assign(GAUGE, { mode: v, bad: 0, good: 0, top: 9, trying: 0, wait: 1 }); BOOT.sharp = 0; BOOT.store.set('surat-tier', v); BOOT.store.set('surat-try', ''); if (v === 'auto') { BOOT.store.set('surat-learned', ''); BOOT.store.set('surat-fail', ''); } const k = v !== 'auto' ? v : BOOT.net.slow || BOOT.weak ? 'low' : BOOT.rate(BOOT.gpu, BOOT.mobile); setQuality(k); setSharp(v === 'auto' ? Math.min(devicePixelRatio, QUALITY[k].pr) : sharpest(k)); showTier(); }
+function showTier() { document.querySelectorAll('.tierSel').forEach(s => { s.value = GAUGE.mode; s.options[0].textContent = GAUGE.mode === 'auto' ? 'Auto (' + BOOT.TIERS[quality].label + ')' : 'Auto'; }); document.querySelectorAll('.tierGpu').forEach(e => e.textContent = 'Auto picks the best picture for your device and network.' + (!BOOT.mobile && /intel|radeon\s*(graphics|vega)|uhd|iris/i.test(BOOT.gpuName) && !/arc|rx/i.test(BOOT.gpuName) ? ' If this laptop also has a separate graphics card, set your browser to High performance in Windows Graphics settings.' : '')); }
 document.querySelectorAll('.tierSel').forEach(s => s.onchange = () => { s.blur(); chooseTier(s.value); });;if(BOOT.due())await BOOT.nap();
-/* bloom for Ultra: bright areas are copied small, blurred twice and added back */
+/* bloom for High: bright areas are copied small, blurred twice and added back */
 const BLOOM = (() => { const mk = () => new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), a = mk(), b = mk(), u = { t: { value: null }, d: { value: new THREE.Vector2() }, cut: { value: 0 } }, s = new THREE.Scene(), c = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); for (const r of [a, b]) r.texture.encoding = THREE.LinearEncoding;
   s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }', fragmentShader: 'uniform sampler2D t; uniform vec2 d; uniform float cut; varying vec2 vUv; void main(){ vec3 c=vec3(0.0); float w=0.0; for(int i=-4;i<=4;i++){ float k=exp(-float(i*i)*0.14); vec3 q=texture2D(t,vUv+d*float(i)).rgb; if(cut>0.0){ float l=max(q.r,max(q.g,q.b)); q*=smoothstep(cut,1.0,l); } c+=q*k; w+=k; } gl_FragColor=vec4(c/w,1.0); }' })));
   return { tex: a.texture, run(src, w, h, cut) { const W = Math.max(4, w >> 2), H = Math.max(4, h >> 2); if (a.width !== W || a.height !== H) { a.setSize(W, H); b.setSize(W, H); } const p = (from, to, x, y, k) => { u.t.value = from; u.d.value.set(x, y); u.cut.value = k; renderer.setRenderTarget(to); renderer.render(s, c); }; p(src, b, 1 / W, 0, cut); p(b.texture, a, 0, 1 / H, 0); p(a.texture, b, 2.4 / W, 0, 0); p(b.texture, a, 0, 2.4 / H, 0); } }; })();;if(BOOT.due())await BOOT.nap();
